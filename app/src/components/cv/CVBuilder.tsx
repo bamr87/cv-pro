@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { usePersistedState, type RejectedValue } from '@/lib/usePersistedState';
-import { isValidCVData } from '@/lib/cv-json';
+import { isStorableCVData } from '@/lib/cv-json';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PersonalInfoForm } from './PersonalInfoForm';
@@ -18,11 +18,14 @@ import { toast } from 'sonner';
 // the stored text is kept under the backup key (usePersistedState). The toast
 // waits one task: this runs in a mount effect, before App's <Toaster> (a later
 // sibling) has subscribed, and sonner drops a toast nobody is listening for.
-function reportRejectedCV({ backupKey, reason }: RejectedValue) {
-  setTimeout(() => toast.error(`Your saved CV could not be loaded because ${reason}. The builder started empty; the saved copy is kept in this browser's localStorage under "${backupKey}".`, { duration: 15000 }));
+function reportRejectedCV({ key, backupKey, backupWritten, reason }: RejectedValue) {
+  const kept = backupWritten
+    ? `The builder started empty; the saved copy is kept in this browser's localStorage under "${backupKey}".`
+    : `A backup could not be written, so the saved copy was left untouched under "${key}" and this session's edits will not be saved over it.`;
+  setTimeout(() => toast.error(`Your saved CV could not be loaded because ${reason}. ${kept}`, { duration: 15000 }));
 }
 
-const CV_STORAGE = { validate: isValidCVData, onRejected: reportRejectedCV };
+const CV_STORAGE = { validate: isStorableCVData, onRejected: reportRejectedCV };
 
 export function CVBuilder() {
   const [cvData, setCvData] = usePersistedState<CVData>('cv-data', defaultCVData, CV_STORAGE);

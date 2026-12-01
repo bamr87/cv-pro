@@ -26,8 +26,33 @@ export function isValidCVData(value: unknown): value is CVData {
   return cvDataErrors(value).length === 0;
 }
 
+/**
+ * The forms create entries with a blank startDate until a date is picked, so
+ * what the app stores, exports and re-imports may carry `startDate: ''` where
+ * the contract wants YYYY-MM. This is the contract check with that one
+ * allowance (a blank start date counts as a placeholder month); every other
+ * deviation is still an error.
+ */
+function draftErrors(value: unknown): string[] {
+  if (!isRecord(value)) return cvDataErrors(value);
+  const blankToMonth = (list: unknown) => Array.isArray(list)
+    ? list.map((e) => (isRecord(e) && e.startDate === '' ? { ...e, startDate: '1970-01' } : e))
+    : list;
+  return cvDataErrors({
+    ...value,
+    experience: blankToMonth(value.experience),
+    education: blankToMonth(value.education),
+    projects: blankToMonth(value.projects),
+  });
+}
+
+/** True when `value` is a CVData the app itself can hold: the contract, blank start dates allowed. */
+export function isStorableCVData(value: unknown): value is CVData {
+  return draftErrors(value).length === 0;
+}
+
 function assertValidCVData(value: unknown, what: string): void {
-  const errors = cvDataErrors(value);
+  const errors = draftErrors(value);
   if (errors.length === 0) return;
   const more = errors.length > 3 ? ` (and ${errors.length - 3} more)` : '';
   throw new Error(`${what} does not match the cv.json schema: ${errors.slice(0, 3).join('; ')}${more}`);

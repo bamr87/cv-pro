@@ -2,7 +2,7 @@
 // so an import cannot smuggle a non-YYYY-MM date or drop a required field.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { cvDataErrors, isValidCVData, normalizeCVData, parseCVData, serializeCVData } from './cv-json';
+import { cvDataErrors, isStorableCVData, isValidCVData, normalizeCVData, parseCVData, serializeCVData } from './cv-json';
 import { defaultCVData } from '../types/cv';
 
 const read = (rel: string) => readFileSync(new URL(rel, import.meta.url), 'utf8');
@@ -59,5 +59,21 @@ describe('normalizeCVData (AI responses)', () => {
 describe('cvDataErrors', () => {
   it('passes the empty default CV', () => {
     expect(cvDataErrors(defaultCVData)).toEqual([]);
+  });
+});
+
+describe('blank draft dates (what the forms store)', () => {
+  const blank = { id: 'x', company: '', position: '', startDate: '', endDate: '', current: false, description: '', achievements: [] };
+
+  it('round-trips an export holding a freshly added entry', () => {
+    const data = { ...defaultCVData, experience: [blank] };
+    expect(isStorableCVData(data)).toBe(true);
+    expect(parseCVData(serializeCVData(data))).toEqual(data);
+  });
+
+  it('still rejects a non-month, non-blank start date', () => {
+    const data = { ...defaultCVData, experience: [{ ...blank, startDate: 'June 2020' }] };
+    expect(isStorableCVData(data)).toBe(false);
+    expect(() => parseCVData(serializeCVData(data))).toThrow(/startDate/);
   });
 });

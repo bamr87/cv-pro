@@ -3,7 +3,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 /** What was stored under `key` but refused: kept, untouched, under `backupKey`. */
 export interface RejectedValue {
   key: string;
+  /** Where the raw value is kept; meaningful only when `backupWritten`. */
   backupKey: string;
+  /** False when no copy could be written: the stored value is then left in place, never overwritten. */
+  backupWritten: boolean;
   reason: string;
 }
 
@@ -46,14 +49,27 @@ export function readPersisted<T>(
     reason = 'it is not valid JSON';
   }
 
-  const backupKey = backupKeyFor(key);
+  // Never overwrite an earlier backup: take the first free slot
+  // (`<key>.rejected-backup`, then `.2`, `.3`, ...). A slot already holding
+  // this exact text counts as the backup.
+  let backupKey = backupKeyFor(key);
+  let backupWritten = false;
   try {
-    storage.setItem(backupKey, raw);
+    for (let n = 1; n <= 1000; n += 1) {
+      backupKey = n === 1 ? backupKeyFor(key) : `${backupKeyFor(key)}.${n}`;
+      const existing = storage.getItem(backupKey);
+      if (existing === raw) { backupWritten = true; break; }
+      if (existing == null) {
+        storage.setItem(backupKey, raw);
+        backupWritten = true;
+        break;
+      }
+    }
   } catch {
-    // The backup could not be written (quota, private mode). The refusal is
-    // still reported, so the user knows the stored value was not loaded.
+    // The backup could not be written (quota, private mode): backupWritten
+    // stays false and the hook must not overwrite the stored value.
   }
-  return { value: initialValue, rejected: { key, backupKey, reason } };
+  return { value: initialValue, rejected: { key, backupKey, backupWritten, reason } };
 }
 
 export interface PersistedStateOptions<T> {
@@ -76,13 +92,17 @@ export function usePersistedState<T>(key: string, initialValue: T, options: Pers
     }
   }, [first, onRejected]);
 
+  // When a refused value has no confirmed backup, the stored value is the only
+  // copy: never write over it this session.
+  const holdWrites = first.rejected !== undefined && !first.rejected.backupWritten;
   useEffect(() => {
+    if (holdWrites) return;
     try {
       localStorage.setItem(key, JSON.stringify(state));
     } catch {
       // ignore quota/serialization errors
     }
-  }, [key, state]);
+  }, [key, state, holdWrites]);
 
   const set = useCallback((valueOrUpdater: T | ((prev: T) => T)) => {
     setState((prev) => (typeof valueOrUpdater === 'function'
