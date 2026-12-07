@@ -28,15 +28,18 @@ function reportRejectedCV({ key, backupKey, backupWritten, reason }: RejectedVal
 const CV_STORAGE = { validate: isStorableCVData, onRejected: reportRejectedCV };
 
 export function CVBuilder() {
-  const [cvData, setCvData] = usePersistedState<CVData>('cv-data', defaultCVData, CV_STORAGE);
+  const [cvData, setCvData, , saveCvData] = usePersistedState<CVData>('cv-data', defaultCVData, CV_STORAGE);
   const [activeTab, setActiveTab] = useState('personal');
 
   // Ensure cvData is never undefined
   const safeData = cvData || defaultCVData;
 
   const handleSave = () => {
-    setCvData(safeData);
-    toast.success('CV data saved successfully!');
+    if (saveCvData()) {
+      toast.success('CV data saved successfully!');
+    } else {
+      toast.error('Not saved: this browser could not store your CV, and your edits will be lost when you leave. Use Export cv.json to keep them.');
+    }
   };
 
   const handleAIParsed = (parsedData: CVData) => {

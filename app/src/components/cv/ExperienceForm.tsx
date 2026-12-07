@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Plus, Trash } from '@phosphor-icons/react';
 import { Experience } from '@/types/cv';
+import { MonthInput } from './MonthInput';
 
 interface ExperienceFormProps {
   data: Experience[];
@@ -111,8 +112,7 @@ export function ExperienceForm({ data, onChange }: ExperienceFormProps) {
 
               <div className="space-y-2">
                 <Label>Start Date *</Label>
-                <Input
-                  type="month"
+                <MonthInput
                   value={exp.startDate}
                   onChange={(e) => updateExperience(exp.id, 'startDate', e.target.value)}
                   required
@@ -121,8 +121,7 @@ export function ExperienceForm({ data, onChange }: ExperienceFormProps) {
               
               <div className="space-y-2">
                 <Label>End Date</Label>
-                <Input
-                  type="month"
+                <MonthInput
                   value={exp.endDate}
                   onChange={(e) => updateExperience(exp.id, 'endDate', e.target.value)}
                   disabled={exp.current}

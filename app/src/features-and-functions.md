@@ -99,7 +99,7 @@ A comprehensive, professional CV/Resume builder application built with React and
 ## Technical Architecture
 
 ### Data Management
-- **Persistent Storage**: `usePersistedState` keeps the CV in `localStorage` across refreshes; a stored value that fails the schema (or is not JSON) is not loaded: the builder starts empty, a toast says so, and the stored text is kept under `cv-data.rejected-backup`
+- **Persistent Storage**: `usePersistedState` keeps the CV in `localStorage` across refreshes; draft dates are kept as typed; a stored value that is not JSON or is not a CV is not loaded: the builder starts empty, a toast says so, and the stored text is kept under `cv-data.rejected-backup`
 - **State Management**: React useState for temporary UI state
 - **Data Validation**: Form validation and error handling
 - **Type Safety**: TypeScript interfaces for all CV data structures

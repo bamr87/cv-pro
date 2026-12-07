@@ -72,6 +72,17 @@ export function readPersisted<T>(
   return { value: initialValue, rejected: { key, backupKey, backupWritten, reason } };
 }
 
+/** Write `value` under `key`; false when it was not written (writes held, quota, private mode). */
+export function writePersisted<T>(storage: Pick<Storage, 'setItem'>, key: string, value: T, hold: boolean): boolean {
+  if (hold) return false;
+  try {
+    storage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export interface PersistedStateOptions<T> {
   /** Accept a stored value only when this returns true (e.g. a schema check). */
   validate?: (value: unknown) => value is T;
@@ -95,14 +106,9 @@ export function usePersistedState<T>(key: string, initialValue: T, options: Pers
   // When a refused value has no confirmed backup, the stored value is the only
   // copy: never write over it this session.
   const holdWrites = first.rejected !== undefined && !first.rejected.backupWritten;
-  useEffect(() => {
-    if (holdWrites) return;
-    try {
-      localStorage.setItem(key, JSON.stringify(state));
-    } catch {
-      // ignore quota/serialization errors
-    }
-  }, [key, state, holdWrites]);
+  /** Write the current state now; false when it could not be stored. */
+  const save = useCallback(() => writePersisted(localStorage, key, state, holdWrites), [key, state, holdWrites]);
+  useEffect(() => { save(); }, [save]);
 
   const set = useCallback((valueOrUpdater: T | ((prev: T) => T)) => {
     setState((prev) => (typeof valueOrUpdater === 'function'
@@ -114,5 +120,5 @@ export function usePersistedState<T>(key: string, initialValue: T, options: Pers
     try { localStorage.removeItem(key); } catch { /* ignore storage errors */ }
   }, [key]);
 
-  return [state, set, remove] as const;
+  return [state, set, remove, save] as const;
 }

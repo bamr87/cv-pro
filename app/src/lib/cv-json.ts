@@ -1,4 +1,4 @@
-import Ajv from 'ajv';
+import Ajv, { type ErrorObject } from 'ajv';
 import { CVData, defaultCVData, Education, Experience, Project, Skill } from '../types/cv';
 import cvSchema from '../../contract/cv.schema.json';
 
@@ -11,14 +11,30 @@ import cvSchema from '../../contract/cv.schema.json';
 
 // The one schema validator the app ships: Ajv over contract/cv.schema.json,
 // the byte-identical copy of the contract the build machine (cv/) enforces.
-// Compiled once, at module load. An import, a stored CV and an AI response all
-// pass through it, so nothing outside the contract reaches the forms.
-const validateSchema = new Ajv({ allErrors: true, strict: false }).compile<CVData>(cvSchema);
+// Compiled once, at module load. How strict it is depends on what is at stake:
+//   - a file named cv.json is only written when it meets the whole contract;
+//   - an import may also carry draft dates (the app's own drafts do);
+//   - a stored CV may also carry unknown keys: one field must never cost the
+//     user their CV.
+const validateSchema = new Ajv({ allErrors: true, strict: false, verbose: true }).compile<CVData>(cvSchema);
+const MONTH_OR_BLANK = new RegExp(cvSchema.definitions.monthOrEmpty.pattern);
+
+function schemaErrors(value: unknown): ErrorObject[] {
+  return validateSchema(value) ? [] : [...(validateSchema.errors ?? [])];
+}
+
+/** A date that is text but not YYYY-MM: a blank start date, "2020", "June 2020". */
+function isDraftDateError(e: ErrorObject): boolean {
+  return e.keyword === 'pattern' && /\/(start|end)Date$/.test(e.instancePath);
+}
+
+function describeError(e: ErrorObject): string {
+  return `${e.instancePath || '/'} ${e.message ?? 'is invalid'}`;
+}
 
 /** Every way `value` breaks the CVData contract, as `<path> <message>`; empty when it conforms. */
 export function cvDataErrors(value: unknown): string[] {
-  if (validateSchema(value)) return [];
-  return (validateSchema.errors ?? []).map((e) => `${e.instancePath || '/'} ${e.message ?? 'is invalid'}`);
+  return schemaErrors(value).map(describeError);
 }
 
 /** True when `value` is a CVData the contract accepts. */
@@ -26,36 +42,32 @@ export function isValidCVData(value: unknown): value is CVData {
   return cvDataErrors(value).length === 0;
 }
 
-/**
- * The forms create entries with a blank startDate until a date is picked, so
- * what the app stores, exports and re-imports may carry `startDate: ''` where
- * the contract wants YYYY-MM. This is the contract check with that one
- * allowance (a blank start date counts as a placeholder month); every other
- * deviation is still an error.
- */
-function draftErrors(value: unknown): string[] {
-  if (!isRecord(value)) return cvDataErrors(value);
-  const blankToMonth = (list: unknown) => Array.isArray(list)
-    ? list.map((e) => (isRecord(e) && e.startDate === '' ? { ...e, startDate: '1970-01' } : e))
-    : list;
-  return cvDataErrors({
-    ...value,
-    experience: blankToMonth(value.experience),
-    education: blankToMonth(value.education),
-    projects: blankToMonth(value.projects),
+/** True when `value` is a CVData the forms can hold: the contract, with draft dates and unknown keys allowed. */
+export function isStorableCVData(value: unknown): value is CVData {
+  return schemaErrors(value).every((e) => isDraftDateError(e) || e.keyword === 'additionalProperties');
+}
+
+/** True for YYYY-MM or blank, the two values a month field can show in every browser. */
+export function isMonthOrBlank(value: string): boolean {
+  return MONTH_OR_BLANK.test(value);
+}
+
+/** The dates the contract does not accept yet, in words: `experience 1 start date ("June 2020")`. */
+export function draftDates(data: CVData): string[] {
+  return schemaErrors(data).filter(isDraftDateError).map((e) => {
+    const [, section, index, field] = e.instancePath.split('/');
+    return `${section} ${Number(index) + 1} ${field === 'startDate' ? 'start' : 'end'} date (${e.data === '' ? 'blank' : `"${e.data}"`})`;
   });
 }
 
-/** True when `value` is a CVData the app itself can hold: the contract, blank start dates allowed. */
-export function isStorableCVData(value: unknown): value is CVData {
-  return draftErrors(value).length === 0;
+/** At most three of `items`, then how many more there are. */
+export function summarize(items: string[]): string {
+  return items.slice(0, 3).join('; ') + (items.length > 3 ? ` (and ${items.length - 3} more)` : '');
 }
 
-function assertValidCVData(value: unknown, what: string): void {
-  const errors = draftErrors(value);
-  if (errors.length === 0) return;
-  const more = errors.length > 3 ? ` (and ${errors.length - 3} more)` : '';
-  throw new Error(`${what} does not match the cv.json schema: ${errors.slice(0, 3).join('; ')}${more}`);
+function assertValidCVData(value: unknown, what: string, allowed: (e: ErrorObject) => boolean): void {
+  const errors = schemaErrors(value).filter((e) => !allowed(e)).map(describeError);
+  if (errors.length > 0) throw new Error(`${what} does not match the cv.json schema: ${summarize(errors)}`);
 }
 
 function asString(value: unknown, fallback = ''): string {
@@ -127,6 +139,16 @@ export function serializeCVData(data: CVData): string {
   return JSON.stringify(ordered, null, 2) + '\n';
 }
 
+/**
+ * The file Export → cv.json downloads. Only a CV that meets the whole contract
+ * is named cv.json, the drop-in for cv/data/cv.json. One with draft dates is
+ * still downloaded, unchanged, as cv-draft.json, which Import reads back.
+ */
+export function exportCVFile(data: CVData): { name: string; text: string; drafts: string[] } {
+  const text = serializeCVData(data);
+  return { name: isValidCVData(JSON.parse(text)) ? 'cv.json' : 'cv-draft.json', text, drafts: draftDates(data) };
+}
+
 function readObject(text: string): Record<string, unknown> {
   let raw: unknown;
   try {
@@ -141,21 +163,23 @@ function readObject(text: string): Record<string, unknown> {
 }
 
 /**
- * Read a cv.json file (Import cv.json). The file must conform to the contract
- * as it stands: a date that is not YYYY-MM or a missing required field throws,
- * naming the path, instead of being coerced to an empty string.
+ * Read a cv.json file (Import cv.json). A missing required field, a wrong type
+ * or an unknown key throws, naming the path, instead of being coerced or
+ * dropped. A draft date is kept as it is, because the app's own drafts carry
+ * them; the caller names those dates to the user (`draftDates`).
  */
 export function parseCVData(text: string): CVData {
   const raw = readObject(text);
-  assertValidCVData(raw, 'This file');
+  assertValidCVData(raw, 'This file', isDraftDateError);
   return coerceCVData(raw);
 }
 
 /**
  * Normalize an AI provider's answer, which is CV-shaped but not a cv.json:
  * missing ids are backfilled and absent sections filled, then the result must
- * conform to the contract like any import (so a date such as "June 2020" is
- * still rejected rather than stored).
+ * conform to the contract (so a date such as "June 2020" is rejected). Only a
+ * blank start date is allowed: many CVs leave project dates out, and the user
+ * fills them in on the form.
  */
 export function normalizeCVData(text: string): CVData {
   const raw = readObject(text);
@@ -163,7 +187,7 @@ export function normalizeCVData(text: string): CVData {
     throw new Error('Missing personalInfo.fullName — is this a cv.json file?');
   }
   const data = coerceCVData(raw);
-  assertValidCVData(data, 'The parsed CV');
+  assertValidCVData(data, 'The parsed CV', (e) => isDraftDateError(e) && e.data === '');
   return data;
 }
 

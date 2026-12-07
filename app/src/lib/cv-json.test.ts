@@ -1,8 +1,9 @@
 // parseCVData / normalizeCVData validate against contract/cv.schema.json (Ajv),
-// so an import cannot smuggle a non-YYYY-MM date or drop a required field.
+// so an import cannot drop a required field, and only a CV that meets the whole
+// contract is exported as cv.json. Draft dates never cost the user their CV.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { cvDataErrors, isStorableCVData, isValidCVData, normalizeCVData, parseCVData, serializeCVData } from './cv-json';
+import { cvDataErrors, draftDates, exportCVFile, isStorableCVData, isValidCVData, normalizeCVData, parseCVData, serializeCVData } from './cv-json';
 import { defaultCVData } from '../types/cv';
 
 const read = (rel: string) => readFileSync(new URL(rel, import.meta.url), 'utf8');
@@ -19,10 +20,12 @@ describe('parseCVData', () => {
     expect(parseCVData(serializeCVData(data))).toEqual(data);
   });
 
-  it('rejects a date that is not YYYY-MM, naming the path', () => {
+  it('keeps a date that is not YYYY-MM, and the contract check names its path', () => {
     const cv = fixture();
     cv.experience[0].startDate = 'June 2020';
-    expect(() => parseCVData(JSON.stringify(cv))).toThrow(/\/experience\/0\/startDate must match pattern/);
+    const data = parseCVData(JSON.stringify(cv));
+    expect(data.experience[0].startDate).toBe('June 2020');
+    expect(cvDataErrors(data)).toEqual([expect.stringMatching(/^\/experience\/0\/startDate must match pattern/)]);
   });
 
   it('rejects a missing required field, naming the path', () => {
@@ -54,6 +57,11 @@ describe('normalizeCVData (AI responses)', () => {
       experience: [{ company: 'X', startDate: 'June 2020' }],
     }))).toThrow(/\/experience\/0\/startDate must match pattern/);
   });
+
+  it('leaves a start date the CV does not give blank', () => {
+    const data = normalizeCVData(JSON.stringify({ personalInfo: { fullName: 'A' }, projects: [{ name: 'P' }] }));
+    expect(data.projects[0].startDate).toBe('');
+  });
 });
 
 describe('cvDataErrors', () => {
@@ -62,18 +70,43 @@ describe('cvDataErrors', () => {
   });
 });
 
-describe('blank draft dates (what the forms store)', () => {
-  const blank = { id: 'x', company: '', position: '', startDate: '', endDate: '', current: false, description: '', achievements: [] };
+describe('draft dates (what the forms can store)', () => {
+  const entry = { id: 'x', company: '', position: '', startDate: '', endDate: '', current: false, description: '', achievements: [] };
 
-  it('round-trips an export holding a freshly added entry', () => {
-    const data = { ...defaultCVData, experience: [blank] };
+  // Desktop Firefox and Safari take free text in <input type="month">.
+  it.each(['', '2', '2020', '2020-0', 'June 2020'])('stores, exports and re-imports a start date of "%s" unchanged', (startDate) => {
+    const data = { ...defaultCVData, experience: [{ ...entry, startDate }] };
     expect(isStorableCVData(data)).toBe(true);
-    expect(parseCVData(serializeCVData(data))).toEqual(data);
+    const file = exportCVFile(data);
+    expect(file.name).toBe('cv-draft.json');
+    expect(parseCVData(file.text)).toEqual(data);
   });
 
-  it('still rejects a non-month, non-blank start date', () => {
-    const data = { ...defaultCVData, experience: [{ ...blank, startDate: 'June 2020' }] };
+  it('only names a file cv.json when it meets the whole contract', () => {
+    const data = { ...defaultCVData, experience: [{ ...entry, startDate: '2020-06' }] };
+    const file = exportCVFile(data);
+    expect(file.name).toBe('cv.json');
+    expect(file.drafts).toEqual([]);
+    expect(isValidCVData(JSON.parse(file.text))).toBe(true);
+  });
+
+  it('names the draft dates in words', () => {
+    const data = { ...defaultCVData, experience: [entry, { ...entry, startDate: '2020-06', endDate: 'June 2021' }] };
+    expect(draftDates(data)).toEqual(['experience 1 start date (blank)', 'experience 2 end date ("June 2021")']);
+  });
+
+  it('still refuses a date that is not text', () => {
+    const data = { ...defaultCVData, experience: [{ ...entry, startDate: 2020 }] };
     expect(isStorableCVData(data)).toBe(false);
-    expect(() => parseCVData(serializeCVData(data))).toThrow(/startDate/);
+    expect(() => parseCVData(JSON.stringify(data))).toThrow(/\/experience\/0\/startDate must be string/);
+  });
+});
+
+describe('unknown keys', () => {
+  const extra = { ...defaultCVData, personalInfo: { ...defaultCVData.personalInfo, nickname: 'Z' } };
+
+  it('do not cost the user a stored CV, but an import naming them is refused', () => {
+    expect(isStorableCVData(extra)).toBe(true);
+    expect(() => parseCVData(JSON.stringify(extra))).toThrow(/\/personalInfo must NOT have additional properties/);
   });
 });
