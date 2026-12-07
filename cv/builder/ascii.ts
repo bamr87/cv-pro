@@ -7,7 +7,7 @@ import { CVData, formatRange, formatDate } from './types.ts';
 
 const WIDTH = 80;
 
-function wrap(text: string, indent = ''): string[] {
+function wrapLine(text: string, indent: string): string[] {
   const words = text.split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let line = indent;
@@ -22,6 +22,13 @@ function wrap(text: string, indent = ''): string[] {
   }
   if (line.trim()) lines.push(line);
   return lines;
+}
+
+// Wraps each line of the text on its own, so the line breaks a user types in
+// the app's textareas (lists, paragraphs) survive the export.
+function wrap(text: string, indent = ''): string[] {
+  if (!text.trim()) return [];
+  return text.trim().split(/\r?\n/).flatMap((line) => (line.trim() ? wrapLine(line, indent) : ['']));
 }
 
 function heading(title: string): string[] {

@@ -55,20 +55,22 @@ const fixture: CVData = {
       endDate: '2021-09'
     }
   ],
-  skills: [{ category: 'Languages', skills: ['TypeScript', 'Python'] }],
+  skills: [{ category: 'Programming', skills: ['TypeScript', 'Python'] }],
   certifications: ['Certified Kubernetes Administrator'],
   languages: ['English', 'French']
 };
 
 const outputs = {
-  markdown: exportToMarkdown(fixture),
-  ascii: exportToASCII(fixture)
+  markdown: { out: exportToMarkdown(fixture), heading: (title: string) => `## ${title}` },
+  ascii: { out: exportToASCII(fixture), heading: (title: string) => title.toUpperCase() }
 };
 
-for (const [format, out] of Object.entries(outputs)) {
-  test(`${format} export carries every section, link, location and formatted date`, () => {
-    for (const section of ['Projects', 'Certifications', 'Languages']) {
-      assert.match(out, new RegExp(section, 'i'), `${format}: has a ${section} section`);
+// Neither exporter renders project dates, so the fixture's are not expected.
+for (const [format, { out, heading }] of Object.entries(outputs)) {
+  test(`${format} export carries every section, link and location, and formats experience and education dates`, () => {
+    const lines = out.split('\n');
+    for (const section of ['Summary', 'Experience', 'Education', 'Projects', 'Skills', 'Certifications', 'Languages']) {
+      assert.ok(lines.includes(heading(section)), `${format}: has a ${section} section`);
     }
     assert.ok(out.includes('Note G'), `${format}: project listed`);
     assert.ok(out.includes('Certified Kubernetes Administrator'), `${format}: certification listed`);
@@ -76,7 +78,20 @@ for (const [format, out] of Object.entries(outputs)) {
     assert.ok(out.includes(fixture.personalInfo.linkedin!), `${format}: LinkedIn link`);
     assert.ok(out.includes(fixture.personalInfo.github!), `${format}: GitHub link`);
     assert.ok(out.includes('London, UK'), `${format}: experience location`);
-    assert.ok(out.includes('Jan 2020'), `${format}: formatted date range`);
-    assert.ok(!out.includes('2020-01'), `${format}: no raw YYYY-MM date`);
+    assert.ok(out.includes('Jan 2020 – Jun 2022'), `${format}: formatted experience dates`);
+    assert.ok(out.includes('Sep 2014 – May 2018'), `${format}: formatted education dates`);
+    assert.doesNotMatch(out, /\d{4}-\d{2}/, `${format}: no raw YYYY-MM date`);
   });
 }
+
+test('ascii export keeps the line breaks typed in a textarea', () => {
+  const [exp] = fixture.experience;
+  const out = exportToASCII({
+    ...fixture,
+    personalInfo: { ...fixture.personalInfo, summary: 'First paragraph.\n\nSecond paragraph.\n' },
+    experience: [{ ...exp, description: '- Built it\n- Shipped it', achievements: ['Cut costs\nby 40%'] }]
+  });
+  assert.ok(out.includes('\nFirst paragraph.\n\nSecond paragraph.\n\nEXPERIENCE\n'), 'summary paragraphs');
+  assert.ok(out.includes('\n- Built it\n- Shipped it\n'), 'description list');
+  assert.ok(out.includes('\n  * Cut costs\n    by 40%\n'), 'achievement continuation stays indented');
+});
