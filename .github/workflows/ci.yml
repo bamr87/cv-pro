@@ -50,6 +50,8 @@ jobs:
         run: npm test
       - name: "app: install"
         working-directory: app
+        env:
+          CYPRESS_INSTALL_BINARY: "0" # this job never runs Cypress; skip its download
         run: npm install --no-audit --no-fund
       - name: "app: contract test"
         working-directory: app

@@ -54,7 +54,7 @@ This repository is the consolidation of the two originals. Their histories were 
 - `cv/`: the CI, LaTeX preview, publish (GitHub Pages) and release-please workflows.
 - `app/`: CI and the contract gate.
 
-The root `ci.yml` is the fleet's shared standard gate. Until the publish and release workflows are ported, the originals remain where the live site and releases come from.
+The root `ci.yml` is the fleet's shared standard gate, plus this repo's `cv + app + contract` job. Until the publish and release workflows are ported, the originals remain where the live site and releases come from.
 
 ## Documentation
 

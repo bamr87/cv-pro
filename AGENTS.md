@@ -44,7 +44,7 @@ python3 tools/docs_index.py --check     # rebuild with --write
 | `docs/` | Docs index and the decision log (`docs/adr/`) |
 | `tools/` | `docs_index.py`, vendored from the hub |
 | `features/`, `verify/`, `public/` | Feature index, verification scenarios, the fleet page-feedback widget (hub kits) |
-| `.github/workflows/ci.yml` | The fleet's shared standard gate |
+| `.github/workflows/ci.yml` | The fleet's shared standard gate, plus this repo's `cv + app + contract` job |
 
 Each half keeps its own `README.md`, `CHANGELOG.md`, `AGENTS.md` (with a `CLAUDE.md` pointer) and `LICENSE`; read the one for the half you are changing. The nested `.github/workflows/` under each half are kept as reference and do not run from here.
 
