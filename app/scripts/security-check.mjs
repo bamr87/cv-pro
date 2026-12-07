@@ -3,7 +3,7 @@
 // Cypress run never renders it; this static check holds the rules instead.
 //
 //  1. The API key field in src/pages/SettingsPage.tsx is masked by default
-//     (type password, no autocomplete/spellcheck), labelled, and has a
+//     (type password, no login autofill or spellcheck), labelled, and has a
 //     show/hide toggle with aria-pressed and an accessible name.
 //  2. The settings load error is surfaced, never swallowed.
 //  3. firestore.rules exists, scopes users/{uid}/** to its owner and denies
@@ -34,7 +34,9 @@ check(
     /useState\(false\)/.test(page.match(/\[showKey,\s*setShowKey\]\s*=\s*useState\([^)]*\)/)?.[0] ?? ''),
   'API key input is type="password" by default (showKey starts false)',
 );
-check(/autoComplete="off"/.test(keyInput), 'API key input has autoComplete="off"');
+// "off" is ignored on password fields: a browser would fill in the saved site
+// login, and Save would store it as the key. "new-password" opts out of that.
+check(/autoComplete="new-password"/.test(keyInput), 'API key input has autoComplete="new-password"');
 check(/spellCheck=\{false\}/.test(keyInput), 'API key input has spellCheck={false}');
 const id = keyInput.match(/\bid="([^"]+)"/)?.[1];
 check(Boolean(id) && page.includes(`htmlFor="${id}"`), 'API key input id is matched by a label htmlFor');
@@ -66,7 +68,7 @@ if (existsSync(rulesPath)) {
     flat.includes('match /{document=**} { allow read, write: if false; }'),
     'rules deny every other path by default',
   );
-  const allows = rules.match(/allow [^;]*;/g) ?? [];
+  const allows = flat.match(/\ballow\b/g) ?? [];
   check(allows.length === 2, `rules contain exactly the two allow statements (found ${allows.length})`);
 }
 const fbPath = join(root, 'firebase.json');

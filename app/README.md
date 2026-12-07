@@ -176,11 +176,11 @@ npx cypress open            # interactive runner
 ## Environment & Security
 - Do not embed AI provider API keys in client env vars; use the in-app Settings page so keys are stored per-user in Firestore
 - Keys are stored **in plaintext** in a Firestore field (`users/{uid}/settings/ai` → `{provider, apiKey}`), readable by anyone the rules allow. The Settings field masks the key on screen (`type="password"`, show/hide toggle), which does not encrypt it
-- [firestore.rules](firestore.rules) lets each signed-in user read and write only `users/{uid}/**` and denies every other path. Deploy them to your Firebase project with `firebase deploy --only firestore:rules` (run in `app/`, where `firebase.json` points at the file); until they are deployed, the project runs whatever rules the console holds
+- [firestore.rules](firestore.rules) lets each signed-in user read and write only `users/{uid}/**` and denies every other path. Deploy them to your Firebase project with `firebase deploy --only firestore:rules --project <project-id>` (run in `app/`, where `firebase.json` points at the file; no `.firebaserc` is committed, so name the project); until they are deployed, the project runs whatever rules the console holds
 - If Firebase is not configured, auth and AI features are disabled, but local editing and exports continue to work
 
 ## Deployment
-Deploy the built `dist` to any static host (e.g., Vercel, Netlify). Remember to set Firebase env vars in your hosting platform if you want auth/AI to work, and deploy the Firestore rules with `firebase deploy --only firestore:rules`.
+Deploy the built `dist` to any static host (e.g., Vercel, Netlify). Remember to set Firebase env vars in your hosting platform if you want auth/AI to work, and deploy the Firestore rules with `firebase deploy --only firestore:rules --project <project-id>`.
 
 ## Contributing
 

@@ -86,7 +86,7 @@ export function SettingsPage() {
               <Input
                 id="api-key"
                 type={showKey ? 'text' : 'password'}
-                autoComplete="off"
+                autoComplete="new-password"
                 spellCheck={false}
                 value={apiKey}
                 onChange={e => setApiKey(e.target.value)}

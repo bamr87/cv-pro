@@ -25,7 +25,7 @@ Each half has its own dependencies; run commands from inside it.
 (cd app && npm run dev)       # dev server on port 5000
 (cd app && npm run build)     # tsc -b --noCheck && vite build
 (cd app && npm run lint)      # eslint .
-(cd app && npm test)          # the CVData contract gate (scripts/contract-check.mjs)
+(cd app && npm test)          # the static gates in app/scripts/
 (cd app && npx cypress run)   # e2e, against a running dev server
 
 # the contract: the vendored copy must match the source byte for byte
@@ -40,7 +40,7 @@ python3 tools/docs_index.py --check     # rebuild with --write
 | Path | What |
 | --- | --- |
 | `cv/` | The CV machine: `data/` (cv.json + schema), `builder/` (renders), `sections/` and `jd/` (curated content), `tools/` |
-| `app/` | CV Builder Pro: `src/`, `contract/` (vendored schema), `cypress/` (e2e), `scripts/` (the contract gate) |
+| `app/` | CV Builder Pro: `src/`, `contract/` (vendored schema), `cypress/` (e2e), `scripts/` (the `npm test` gates) |
 | `docs/` | Docs index and the decision log (`docs/adr/`) |
 | `tools/` | `docs_index.py`, vendored from the hub |
 | `features/`, `verify/`, `public/` | Feature index, verification scenarios, the fleet page-feedback widget (hub kits) |
