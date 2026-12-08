@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.3.2](https://github.com/bamr87/cv-pro/compare/v0.3.1...v0.3.2) (2026-12-08)
+
+
+### Fixed
+
+* **app:** a draft date never costs the user their CV ([6a669e7](https://github.com/bamr87/cv-pro/commit/6a669e7e9c984e75cd7f3b94a525ebae5fe4991c))
+* **app:** export Markdown and ASCII through the CV machine's exporters ([840f226](https://github.com/bamr87/cv-pro/commit/840f22605dfb4d72a0a68464dc9d526902784828))
+* **app:** export Markdown and ASCII through the CV machine's exporters ([13d746a](https://github.com/bamr87/cv-pro/commit/13d746ac87c3f04df8441fbca2d4af636e2b9235)), closes [#28](https://github.com/bamr87/cv-pro/issues/28)
+* **app:** keep the saved login out of the API key field and count every allow rule ([4e879b5](https://github.com/bamr87/cv-pro/commit/4e879b5d7780bac24b5da7721de3cad35d351de4))
+* **app:** mask the AI API key input and commit owner-only Firestore rules ([e5f8a40](https://github.com/bamr87/cv-pro/commit/e5f8a40f01edc30991d7a5b4aa7185946c7ddd74))
+* **app:** stop the persisted CV guard and export losing data ([df27313](https://github.com/bamr87/cv-pro/commit/df27313b34ebce1a2485e285f03480396abb652c))
+* **app:** use vitest 3, which installs on the CI's Node 20 without a lockfile ([05eca4e](https://github.com/bamr87/cv-pro/commit/05eca4ef9899cb6cfd2528590b6df1950832e561))
+* **app:** validate imports and stored CV against the JSON Schema; drop unused zod ([d0c5dce](https://github.com/bamr87/cv-pro/commit/d0c5dced1dad9ab0d4d527ec16b5adc40512360f))
+* **cv:** keep typed line breaks in the ASCII export and tighten the exporter test ([cdab8c3](https://github.com/bamr87/cv-pro/commit/cdab8c3605cec2450a9942a17c09fc8087dbee68))
+* **deps:** move vitest to ^4.1.11 for the path traversal advisory ([0887702](https://github.com/bamr87/cv-pro/commit/0887702dd081792a41507df39f0ce6629a1cedd7))
+* **deps:** move vitest to ^4.1.11 for the path traversal advisory ([208ff22](https://github.com/bamr87/cv-pro/commit/208ff22b0db88a8d54e41f9e6908566fbe30be8c))
+
 ## [0.3.1](https://github.com/bamr87/cv-pro/compare/v0.3.0...v0.3.1) (2026-11-27)
 
 
