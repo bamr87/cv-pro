@@ -4,6 +4,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Plus, Trash } from '@phosphor-icons/react';
 import { Education } from '@/types/cv';
+import { MonthInput } from './MonthInput';
 
 interface EducationFormProps {
   data: Education[];
@@ -109,8 +110,7 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
 
               <div className="space-y-2">
                 <Label>Start Date *</Label>
-                <Input
-                  type="month"
+                <MonthInput
                   value={edu.startDate}
                   onChange={(e) => updateEducation(edu.id, 'startDate', e.target.value)}
                   required
@@ -119,8 +119,7 @@ export function EducationForm({ data, onChange }: EducationFormProps) {
               
               <div className="space-y-2">
                 <Label>End Date *</Label>
-                <Input
-                  type="month"
+                <MonthInput
                   value={edu.endDate}
                   onChange={(e) => updateEducation(edu.id, 'endDate', e.target.value)}
                   required
