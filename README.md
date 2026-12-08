@@ -37,11 +37,11 @@ Each half has its own dependencies and commands; run them from inside `cv/` or `
 (cd app && npm run dev)       # dev server on port 5000
 (cd app && npm run build)     # tsc -b --noCheck && vite build
 (cd app && npm run lint)      # eslint .
-(cd app && npm test)          # the CVData contract gate (scripts/contract-check.mjs)
+(cd app && npm test)          # the static gates in app/scripts/
 (cd app && npx cypress run)   # e2e, against a running dev server
 
 # the contract: the vendored copy must match the source byte for byte
-cmp app/contract/cv.schema.json cv/data/cv.schema.json
+cmp app/contract/cv.schema.json cv/data/cv.schema.json   # CI runs this too (ci.yml, cv + app + contract)
 
 # docs: the index in docs/README.md is generated from each document's summary line
 python3 tools/docs_index.py --check     # rebuild with --write
@@ -54,7 +54,7 @@ This repository is the consolidation of the two originals. Their histories were 
 - `cv/`: the CI, LaTeX preview, publish (GitHub Pages) and release-please workflows.
 - `app/`: CI and the contract gate.
 
-The root `ci.yml` is the fleet's shared standard gate. Until the publish and release workflows are ported, the originals remain where the live site and releases come from.
+The root `ci.yml` is the fleet's shared standard gate, plus this repo's `cv + app + contract` job. Until the publish and release workflows are ported, the originals remain where the live site and releases come from.
 
 ## Documentation
 
@@ -65,7 +65,7 @@ The [docs index](docs/README.md) lists every document with a one-line summary. E
 | Path | What |
 |---|---|
 | `cv/` | The CV machine: `data/` (cv.json + schema), `builder/` (renders), `sections/` and `jd/` (curated content) |
-| `app/` | CV Builder Pro: `src/`, `contract/` (vendored schema), `cypress/` (e2e), `scripts/` (the contract gate) |
+| `app/` | CV Builder Pro: `src/`, `contract/` (vendored schema), `cypress/` (e2e), `scripts/` (the `npm test` gates) |
 | `docs/` | Docs index and the decision log |
 | `tools/` | The docs index generator, vendored from the hub |
 | `features/`, `verify/`, `public/` | Feature index, verification scenarios and the page-feedback widget |

@@ -10,7 +10,7 @@
         "lint": "eslint .",
         "optimize": "vite optimize",
         "preview": "vite preview",
-        "test": "node scripts/contract-check.mjs && vitest run"
+        "test": "node scripts/contract-check.mjs && node scripts/security-check.mjs && vitest run"
     },
     "dependencies": {
         "@github/spark": "^0.39.0",
@@ -45,7 +45,7 @@
         "@radix-ui/react-toggle-group": "^1.1.2",
         "@radix-ui/react-tooltip": "^1.1.8",
         "@tailwindcss/container-queries": "^0.1.1",
-        "@tailwindcss/vite": "^4.1.11",
+        "@tailwindcss/vite": "^4.3.5",
         "@tanstack/react-query": "^5.83.1",
         "ajv": "^8.17.1",
         "class-variance-authority": "^0.7.1",
@@ -68,7 +68,7 @@
         "react-error-boundary": "^6.0.0",
         "react-hook-form": "^7.54.2",
         "react-resizable-panels": "^2.1.7",
-        "react-router-dom": "^7.18.2",
+        "react-router-dom": "^7.18.7",
         "recharts": "^3.10.1",
         "sonner": "^2.0.1",
         "tailwind-merge": "^3.0.2",
