@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { usePersistedState } from '@/lib/usePersistedState';
+import { usePersistedState, type RejectedValue } from '@/lib/usePersistedState';
+import { isStorableCVData } from '@/lib/cv-json';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PersonalInfoForm } from './PersonalInfoForm';
@@ -13,16 +14,32 @@ import { CVData, defaultCVData } from '@/types/cv';
 import { User, Briefcase, GraduationCap, Wrench, FolderOpen, DownloadSimple, Robot, FloppyDisk } from '@phosphor-icons/react';
 import { toast } from 'sonner';
 
+// A stored CV the schema refuses is not loaded: the builder starts empty, and
+// the stored text is kept under the backup key (usePersistedState). The toast
+// waits one task: this runs in a mount effect, before App's <Toaster> (a later
+// sibling) has subscribed, and sonner drops a toast nobody is listening for.
+function reportRejectedCV({ key, backupKey, backupWritten, reason }: RejectedValue) {
+  const kept = backupWritten
+    ? `The builder started empty; the saved copy is kept in this browser's localStorage under "${backupKey}".`
+    : `A backup could not be written, so the saved copy was left untouched under "${key}" and this session's edits will not be saved over it.`;
+  setTimeout(() => toast.error(`Your saved CV could not be loaded because ${reason}. ${kept}`, { duration: 15000 }));
+}
+
+const CV_STORAGE = { validate: isStorableCVData, onRejected: reportRejectedCV };
+
 export function CVBuilder() {
-  const [cvData, setCvData] = usePersistedState<CVData>('cv-data', defaultCVData);
+  const [cvData, setCvData, , saveCvData] = usePersistedState<CVData>('cv-data', defaultCVData, CV_STORAGE);
   const [activeTab, setActiveTab] = useState('personal');
 
   // Ensure cvData is never undefined
   const safeData = cvData || defaultCVData;
 
   const handleSave = () => {
-    setCvData(safeData);
-    toast.success('CV data saved successfully!');
+    if (saveCvData()) {
+      toast.success('CV data saved successfully!');
+    } else {
+      toast.error('Not saved: this browser could not store your CV, and your edits will be lost when you leave. Use Export cv.json to keep them.');
+    }
   };
 
   const handleAIParsed = (parsedData: CVData) => {

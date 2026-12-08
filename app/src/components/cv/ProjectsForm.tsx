@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Plus, Trash, X } from '@phosphor-icons/react';
 import { Project } from '@/types/cv';
+import { MonthInput } from './MonthInput';
 
 interface ProjectsFormProps {
   data: Project[];
@@ -88,8 +89,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
               
               <div className="space-y-2">
                 <Label>Start Date</Label>
-                <Input
-                  type="month"
+                <MonthInput
                   value={project.startDate}
                   onChange={(e) => updateProject(project.id, 'startDate', e.target.value)}
                 />
@@ -107,8 +107,7 @@ export function ProjectsForm({ data, onChange }: ProjectsFormProps) {
               
               <div className="space-y-2">
                 <Label>End Date</Label>
-                <Input
-                  type="month"
+                <MonthInput
                   value={project.endDate || ''}
                   onChange={(e) => updateProject(project.id, 'endDate', e.target.value)}
                 />

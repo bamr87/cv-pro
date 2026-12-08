@@ -5,7 +5,7 @@ import { DownloadSimple, FileText, Code, BracketsCurly, UploadSimple } from '@ph
 import { CVData } from '@/types/cv';
 import { exportToMarkdown, exportToASCII, downloadFile } from '@/lib/export-utils';
 import { latexTemplates, generateLaTeX } from '@/lib/latex-templates';
-import { serializeCVData, parseCVData } from '@/lib/cv-json';
+import { draftDates, exportCVFile, parseCVData, summarize } from '@/lib/cv-json';
 import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -53,10 +53,12 @@ export function ExportSection({ data, onImport }: ExportSectionProps) {
         }
 
         case 'json': {
-          // Fixed filename: this is the canonical data file, drop-in for the
-          // cv/data/cv.json in this repo.
-          downloadFile(serializeCVData(data), 'cv.json', 'application/json');
-          toast.success('CV data exported as cv.json');
+          // cv.json is the canonical data file, drop-in for the
+          // cv/data/cv.json in this repo; a draft gets another name.
+          const file = exportCVFile(data);
+          downloadFile(file.text, file.name, 'application/json');
+          if (file.name === 'cv.json') toast.success('CV data exported as cv.json');
+          else toast.warning(`Exported as ${file.name}: set these dates to YYYY-MM to get a cv.json. ${summarize(file.drafts)}`, { duration: 15000 });
           break;
         }
       }
@@ -70,8 +72,11 @@ export function ExportSection({ data, onImport }: ExportSectionProps) {
     if (!file || !onImport) return;
     try {
       const text = await file.text();
-      onImport(parseCVData(text));
+      const imported = parseCVData(text);
+      onImport(imported);
       toast.success(`Imported CV data from ${file.name}`);
+      const drafts = draftDates(imported);
+      if (drafts.length > 0) toast.warning(`Some dates are not YYYY-MM yet and were kept as they are: ${summarize(drafts)}`, { duration: 15000 });
     } catch (error) {
       console.error('Import failed:', error);
       toast.error(`Import failed: ${error instanceof Error ? error.message : 'unreadable file'}`);
