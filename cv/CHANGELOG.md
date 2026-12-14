@@ -8,6 +8,13 @@ All notable changes to this project are documented in this file. The format is b
 
 - `CHANGELOG.md`, in Keep a Changelog format.
 - `LICENSE` file (MIT).
+- Projects: nine open-source entries beside the engagement portfolios (the bamr87 fleet hub, djangoerp, fredgar-ai, zer0-CMS, zer0-mistakes, IT-Journey, githubai, ragio-ai, CSV Grid Editor), curated from the hub's `_data/cv_portfolio.json`; the section is now "Projects - Enterprise Systems & Open Source".
+- Skills: the stacks the GitHub record shows in 2024–2026, each checked against the repos' own dependency or infrastructure files: TypeScript, SQLite, Redis, Neo4j, Qdrant, GitHub Actions, Docker Compose, OpenTofu, Azure Bicep, OpenTelemetry/Prometheus/Grafana, release-please, a new Frameworks group, and Claude Code, MCP, LangGraph/CrewAI, LlamaIndex, Ollama and Whisper under AI Engineering. Four new core strengths.
+- BASH Consulting: two bullets for the open-source fleet and the platform engineering behind it; the summary says the same.
+
+### Changed
+
+- `cv.tex`: no forced page break before Projects, which left half a page empty and pushed Strengths onto a page of its own.
 
 ### Fixed
 

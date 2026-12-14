@@ -8,7 +8,7 @@
     "website": "https://bashconsultants.com",
     "linkedin": "https://linkedin.com/in/amrabdel",
     "github": "https://github.com/bamr87",
-    "summary": "Solutions architect at the intersection of IT and finance with 15+ years across ERP, EPM, and financial systems — implementing and integrating QAD, Infor, Oracle/Hyperion, OneStream, and Tagetik for manufacturers worldwide, and building fullstack web applications, BI/data platforms, and AI-assisted tooling as an independent consultant."
+    "summary": "Solutions architect at the intersection of IT and finance with 15+ years across ERP, EPM, and financial systems — implementing and integrating QAD, Infor, Oracle/Hyperion, OneStream, and Tagetik for manufacturers worldwide, and, as an independent consultant, building fullstack web applications, BI/data platforms, and AI agent platforms, including an open-source fleet of about forty repositories run from one control plane with Claude Code agents, MCP servers, and GitHub Actions."
   },
   "experience": [
     {
@@ -24,6 +24,8 @@
         "Fullstack development of custom web applications using Django, Ruby on Rails, and Angular",
         "Development of content management systems with AI integrations",
         "CI/CD pipeline design and implementation with automated testing",
+        "Built and operate an open-source fleet of about forty repositories from one control plane: Claude Code agents with spend caps, kill switches and evaluations, MCP servers, and fleet-wide GitHub Actions",
+        "Platform engineering with Docker Compose stacks, infrastructure as code (OpenTofu, Azure Bicep), and observability (OpenTelemetry, Prometheus, Grafana)",
         "Small business application development (inventory management systems)",
         "Design and develop cloud eCommerce software integrations",
         "Technology advisory of Cloud applications and data governance",
@@ -392,6 +394,137 @@
       ],
       "startDate": "2012-01",
       "endDate": "2012-11"
+    },
+    {
+      "id": "fleet-bamr87",
+      "name": "Open Source — bamr87 Fleet Hub & Harness Console",
+      "description": "Control plane for a fleet of about forty repositories: scheduled GitHub Actions loops, Claude Code agents with spend caps, kill switches and evaluations, a fleet MCP server, and the Harness Console (FastAPI + React), rebuilt daily as the public site.",
+      "technologies": [
+        "Python",
+        "Bash",
+        "FastAPI",
+        "Django",
+        "React",
+        "TypeScript",
+        "GitHub Actions",
+        "Claude Code",
+        "MCP",
+        "Docker Compose",
+        "PostgreSQL",
+        "Redis",
+        "OpenTelemetry",
+        "OpenTofu"
+      ],
+      "url": "https://bamr87.github.io/bamr87",
+      "github": "https://github.com/bamr87/bamr87",
+      "startDate": "2021-03"
+    },
+    {
+      "id": "fleet-djangoerp",
+      "name": "Open Source — djangoerp",
+      "description": "Modular Django REST ERP: double-entry accounting, inventory, purchasing, sales, manufacturing and MRP planning.",
+      "technologies": [
+        "Django",
+        "Django REST Framework",
+        "Python"
+      ],
+      "github": "https://github.com/bamr87/djangoerp",
+      "startDate": "2025-03"
+    },
+    {
+      "id": "fleet-fredgar-ai",
+      "name": "Open Source — fredgar-ai",
+      "description": "Django + React app for exploring SEC EDGAR company data and FRED macroeconomic series, with AI-assisted summaries.",
+      "technologies": [
+        "Django",
+        "Python",
+        "React",
+        "TypeScript"
+      ],
+      "url": "https://bamr87.github.io/fredgar-ai/",
+      "github": "https://github.com/bamr87/fredgar-ai",
+      "startDate": "2024-04"
+    },
+    {
+      "id": "fleet-zer0-cms",
+      "name": "Open Source — zer0-CMS",
+      "description": "Agent-native headless CMS: a Django/Wagtail content plane, a Rails experience plane and a VS Code extension, with the zer0 sites, image generator and books app in one repository.",
+      "technologies": [
+        "Django",
+        "Wagtail",
+        "Ruby on Rails",
+        "TypeScript",
+        "VS Code Extension API",
+        "Jekyll"
+      ],
+      "github": "https://github.com/bamr87/zer0-CMS",
+      "startDate": "2025-08"
+    },
+    {
+      "id": "fleet-zer0-mistakes",
+      "name": "Open Source — zer0-mistakes",
+      "description": "AI-native, Docker-first Jekyll theme for GitHub Pages sites, built on Bootstrap 5 and published as a Ruby gem, with a Rails workbench that designs and updates it.",
+      "technologies": [
+        "Jekyll",
+        "Ruby",
+        "Bootstrap 5",
+        "Ruby on Rails",
+        "Docker"
+      ],
+      "url": "https://zer0-mistakes.com",
+      "github": "https://github.com/bamr87/zer0-mistakes",
+      "startDate": "2024-06"
+    },
+    {
+      "id": "fleet-it-journey",
+      "name": "Open Source — IT-Journey",
+      "description": "Gamified, open-source platform for learning IT and software development through hands-on quests.",
+      "technologies": [
+        "Jekyll",
+        "Ruby",
+        "Markdown"
+      ],
+      "url": "https://it-journey.dev",
+      "github": "https://github.com/bamr87/it-journey",
+      "startDate": "2020-07"
+    },
+    {
+      "id": "fleet-githubai",
+      "name": "Open Source — githubai",
+      "description": "Claude Code SDLC framework: reusable GitHub Actions that triage issues, implement work, review pull requests and cut releases.",
+      "technologies": [
+        "GitHub Actions",
+        "Claude Code"
+      ],
+      "github": "https://github.com/bamr87/githubai",
+      "startDate": "2025-03"
+    },
+    {
+      "id": "fleet-ragio-ai",
+      "name": "Open Source — ragio-ai",
+      "description": "Fully local retrieval-augmented generation over Radiolab episodes: Whisper transcription, Qdrant hybrid retrieval, LlamaIndex, and Ollama answers with timestamped citations.",
+      "technologies": [
+        "Python",
+        "Whisper",
+        "Qdrant",
+        "LlamaIndex",
+        "Ollama",
+        "FastAPI"
+      ],
+      "github": "https://github.com/bamr87/ragio-ai",
+      "startDate": "2026-10"
+    },
+    {
+      "id": "fleet-csv-vscoode",
+      "name": "Open Source — CSV Grid Editor (BASH Consulting)",
+      "description": "VS Code extension that edits CSV and TSV files in a spreadsheet grid, with Excel-style filters, SQL queries and re-runnable pipelines.",
+      "technologies": [
+        "TypeScript",
+        "VS Code Extension API"
+      ],
+      "url": "https://apps.bash-365.com/csv-vscode/",
+      "github": "https://github.com/bash-365/csv-vscoode",
+      "startDate": "2026-04"
     }
   ],
   "skills": [
@@ -421,6 +554,7 @@
         "HTML",
         "CSS",
         "JavaScript",
+        "TypeScript",
         "SQL",
         "MDX",
         "DAX",
@@ -441,7 +575,11 @@
         "AWS DynamoDB",
         "Progress DB",
         "Oracle SQL",
-        "Teradata"
+        "Teradata",
+        "SQLite",
+        "Redis",
+        "Neo4j",
+        "Qdrant"
       ]
     },
     {
@@ -462,7 +600,12 @@
         "UML Notation",
         "Continuous Integration Pipelines",
         "Automated Testing",
-        "Server Orchestration"
+        "Server Orchestration",
+        "GitHub Actions",
+        "Docker & Docker Compose",
+        "Infrastructure as Code (OpenTofu, Azure Bicep)",
+        "Observability (OpenTelemetry, Prometheus, Grafana)",
+        "Release Automation (release-please)"
       ]
     },
     {
@@ -488,10 +631,33 @@
       ]
     },
     {
+      "category": "Frameworks",
+      "skills": [
+        "Django",
+        "Wagtail",
+        "FastAPI",
+        "React",
+        "Vite",
+        "Angular",
+        "Ruby on Rails",
+        "Jekyll",
+        "Bootstrap",
+        "Node.js",
+        "VS Code Extension API"
+      ]
+    },
+    {
       "category": "AI Engineering",
       "skills": [
         "AI Agent Platform Development",
-        "Prompt Engineering"
+        "Prompt Engineering",
+        "Claude Code (agents, skills, hooks)",
+        "Model Context Protocol (MCP) Servers",
+        "Multi-Agent Orchestration (LangGraph, CrewAI)",
+        "Retrieval-Augmented Generation (LlamaIndex, Qdrant)",
+        "Local LLMs (Ollama)",
+        "Speech-to-Text (Whisper)",
+        "LLM Evaluation & Cost Guardrails"
       ]
     },
     {
@@ -508,7 +674,11 @@
         "Financial System Design",
         "ERP System Design",
         "ERP Implementations",
-        "IT Cloud Architecture"
+        "IT Cloud Architecture",
+        "Platform Engineering",
+        "AI Agent Orchestration",
+        "Infrastructure as Code",
+        "Developer Tooling"
       ]
     }
   ],

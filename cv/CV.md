@@ -7,7 +7,7 @@
 
 ## Summary
 
-Solutions architect at the intersection of IT and finance with 15+ years across ERP, EPM, and financial systems — implementing and integrating QAD, Infor, Oracle/Hyperion, OneStream, and Tagetik for manufacturers worldwide, and building fullstack web applications, BI/data platforms, and AI-assisted tooling as an independent consultant.
+Solutions architect at the intersection of IT and finance with 15+ years across ERP, EPM, and financial systems — implementing and integrating QAD, Infor, Oracle/Hyperion, OneStream, and Tagetik for manufacturers worldwide, and, as an independent consultant, building fullstack web applications, BI/data platforms, and AI agent platforms, including an open-source fleet of about forty repositories run from one control plane with Claude Code agents, MCP servers, and GitHub Actions.
 
 ## Experience
 
@@ -20,6 +20,8 @@ Independent IT/finance consulting practice · Industry: FinTech · Scope: North 
 - Fullstack development of custom web applications using Django, Ruby on Rails, and Angular
 - Development of content management systems with AI integrations
 - CI/CD pipeline design and implementation with automated testing
+- Built and operate an open-source fleet of about forty repositories from one control plane: Claude Code agents with spend caps, kill switches and evaluations, MCP servers, and fleet-wide GitHub Actions
+- Platform engineering with Docker Compose stacks, infrastructure as code (OpenTofu, Azure Bicep), and observability (OpenTelemetry, Prometheus, Grafana)
 - Small business application development (inventory management systems)
 - Design and develop cloud eCommerce software integrations
 - Technology advisory of Cloud applications and data governance
@@ -235,22 +237,101 @@ Division: Parts Group · Industry: Automotive Parts Distribution · Scope: World
 
 **Technologies:** Infor ERP LN, Hyperion Financial Management, OBIEE Dashboards, Hyperion Reporting Studio, Teradata Warehousing
 
+### Open Source — bamr87 Fleet Hub & Harness Console
+
+Control plane for a fleet of about forty repositories: scheduled GitHub Actions loops, Claude Code agents with spend caps, kill switches and evaluations, a fleet MCP server, and the Harness Console (FastAPI + React), rebuilt daily as the public site.
+
+**Technologies:** Python, Bash, FastAPI, Django, React, TypeScript, GitHub Actions, Claude Code, MCP, Docker Compose, PostgreSQL, Redis, OpenTelemetry, OpenTofu
+
+🔗 [Live Demo](https://bamr87.github.io/bamr87)
+💻 [Source Code](https://github.com/bamr87/bamr87)
+
+### Open Source — djangoerp
+
+Modular Django REST ERP: double-entry accounting, inventory, purchasing, sales, manufacturing and MRP planning.
+
+**Technologies:** Django, Django REST Framework, Python
+
+💻 [Source Code](https://github.com/bamr87/djangoerp)
+
+### Open Source — fredgar-ai
+
+Django + React app for exploring SEC EDGAR company data and FRED macroeconomic series, with AI-assisted summaries.
+
+**Technologies:** Django, Python, React, TypeScript
+
+🔗 [Live Demo](https://bamr87.github.io/fredgar-ai/)
+💻 [Source Code](https://github.com/bamr87/fredgar-ai)
+
+### Open Source — zer0-CMS
+
+Agent-native headless CMS: a Django/Wagtail content plane, a Rails experience plane and a VS Code extension, with the zer0 sites, image generator and books app in one repository.
+
+**Technologies:** Django, Wagtail, Ruby on Rails, TypeScript, VS Code Extension API, Jekyll
+
+💻 [Source Code](https://github.com/bamr87/zer0-CMS)
+
+### Open Source — zer0-mistakes
+
+AI-native, Docker-first Jekyll theme for GitHub Pages sites, built on Bootstrap 5 and published as a Ruby gem, with a Rails workbench that designs and updates it.
+
+**Technologies:** Jekyll, Ruby, Bootstrap 5, Ruby on Rails, Docker
+
+🔗 [Live Demo](https://zer0-mistakes.com)
+💻 [Source Code](https://github.com/bamr87/zer0-mistakes)
+
+### Open Source — IT-Journey
+
+Gamified, open-source platform for learning IT and software development through hands-on quests.
+
+**Technologies:** Jekyll, Ruby, Markdown
+
+🔗 [Live Demo](https://it-journey.dev)
+💻 [Source Code](https://github.com/bamr87/it-journey)
+
+### Open Source — githubai
+
+Claude Code SDLC framework: reusable GitHub Actions that triage issues, implement work, review pull requests and cut releases.
+
+**Technologies:** GitHub Actions, Claude Code
+
+💻 [Source Code](https://github.com/bamr87/githubai)
+
+### Open Source — ragio-ai
+
+Fully local retrieval-augmented generation over Radiolab episodes: Whisper transcription, Qdrant hybrid retrieval, LlamaIndex, and Ollama answers with timestamped citations.
+
+**Technologies:** Python, Whisper, Qdrant, LlamaIndex, Ollama, FastAPI
+
+💻 [Source Code](https://github.com/bamr87/ragio-ai)
+
+### Open Source — CSV Grid Editor (BASH Consulting)
+
+VS Code extension that edits CSV and TSV files in a spreadsheet grid, with Excel-style filters, SQL queries and re-runnable pipelines.
+
+**Technologies:** TypeScript, VS Code Extension API
+
+🔗 [Live Demo](https://apps.bash-365.com/csv-vscode/)
+💻 [Source Code](https://github.com/bash-365/csv-vscoode)
+
 ## Skills
 
 **Enterprise Applications:** QAD ERP (SE, EE, Mfg/Pro, eB2, AUX), QAD EAM, Infor CloudSuite Industrial (SyteLine), Infor ERP LN, Baan IV ERP, Oracle PeopleSoft Financials, Hyperion Financial Management, Oracle Agile PLM, Tagetik EPM, OneStream
 
-**Programming Languages:** Bash, PowerShell, Python, C#, Visual Basic, HTML, CSS, JavaScript, SQL, MDX, DAX, Progress 4GL, PHP, LaTeX, Ruby
+**Programming Languages:** Bash, PowerShell, Python, C#, Visual Basic, HTML, CSS, JavaScript, TypeScript, SQL, MDX, DAX, Progress 4GL, PHP, LaTeX, Ruby
 
-**Databases:** Databricks, Microsoft SQL Server, PostgreSQL, MySQL, Google BigQuery, AWS DynamoDB, Progress DB, Oracle SQL, Teradata
+**Databases:** Databricks, Microsoft SQL Server, PostgreSQL, MySQL, Google BigQuery, AWS DynamoDB, Progress DB, Oracle SQL, Teradata, SQLite, Redis, Neo4j, Qdrant
 
 **Data & Analytics:** Power BI, Alteryx, Python, SQL, DAX, MDX
 
-**DevOps:** Git, UML Notation, Continuous Integration Pipelines, Automated Testing, Server Orchestration
+**DevOps:** Git, UML Notation, Continuous Integration Pipelines, Automated Testing, Server Orchestration, GitHub Actions, Docker & Docker Compose, Infrastructure as Code (OpenTofu, Azure Bicep), Observability (OpenTelemetry, Prometheus, Grafana), Release Automation (release-please)
 
 **Cloud Services:** Google Cloud Platform, Azure, Amazon Web Services, Microsoft Power Automate
 
 **Web & Integration:** QXtend, RESTful Web APIs, SOAP, HTML5, CSS3, XML, JSON, Apache Tomcat
 
-**AI Engineering:** AI Agent Platform Development, Prompt Engineering
+**Frameworks:** Django, Wagtail, FastAPI, React, Vite, Angular, Ruby on Rails, Jekyll, Bootstrap, Node.js, VS Code Extension API
 
-**Core Strengths:** Financial Data Modeling, Fullstack Development, AI Engineering, Data Warehouse Design, BI Reporting, System Integrations, DevOps, Business Process Modeling, Financial System Design, ERP System Design, ERP Implementations, IT Cloud Architecture
+**AI Engineering:** AI Agent Platform Development, Prompt Engineering, Claude Code (agents, skills, hooks), Model Context Protocol (MCP) Servers, Multi-Agent Orchestration (LangGraph, CrewAI), Retrieval-Augmented Generation (LlamaIndex, Qdrant), Local LLMs (Ollama), Speech-to-Text (Whisper), LLM Evaluation & Cost Guardrails
+
+**Core Strengths:** Financial Data Modeling, Fullstack Development, AI Engineering, Data Warehouse Design, BI Reporting, System Integrations, DevOps, Business Process Modeling, Financial System Design, ERP System Design, ERP Implementations, IT Cloud Architecture, Platform Engineering, AI Agent Orchestration, Infrastructure as Code, Developer Tooling
