@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file. The format is b
 - `CHANGELOG.md`, in Keep a Changelog format.
 - `LICENSE` file (MIT).
 
+### Fixed
+
+- Experience: restored the 36 role bullets that the 2025-08-21 section refactor (`e58e2f0`) dropped. Valmont is back to 12 bullets, AsteelFlash to 9, QAD to 8, Wolters Kluwer to 5, Infor to 4, AESSE to 12, and the Navistar ERP and intern roles to 6 and 5, transcribed from the 2025-08-15 `cv.tex`. `cv.pdf` is recompiled from the data.
+
 ## History
 
 No versions have been tagged yet. The project started on 2021-11-10 and has 26 commits on `main`. The most recent changes:

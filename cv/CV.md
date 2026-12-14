@@ -37,10 +37,15 @@ Industry: Polymers and Automotive · Scope: North America
 - Collaborate with stakeholders to gather requirements and develop roadmaps for ERP solutions aligned with organizational goals
 - Provide technical direction and architectural oversight for high-quality design and implementation of ERP modules and integrations
 - Lead end-to-end design and configuration of ERP functionalities ensuring seamless integration with existing systems and third-party applications
+- Oversee data migration, system testing, and user acceptance processes to guarantee successful implementation and adoption
 - Serve as subject matter expert for ERP best practices, emerging technologies, and industry trends
+- Mentor and guide cross-functional teams on ERP-related architectural principles and development standards
 - Define, implement, and enforce ERP governance frameworks, policies, and procedures
 - Ensure compliance with data privacy, security standards, and regulatory requirements
 - Communicate system changes and updates effectively to business and technical stakeholders
+- Provide ongoing support, training, and guidance for key users and leadership teams fostering continuous improvement
+- Design and develop enterprise integration solutions (APIs, middleware, ETL) and cloud-based architectures
+- Technical expertise in database technologies (SQL, NoSQL) and data warehousing concepts
 
 ### Sr. Manager, Accounting Systems & IT Business Partner at Valmont Industries
 *Jan 2022 – Nov 2023 | Denver, CO*
@@ -48,6 +53,16 @@ Industry: Polymers and Automotive · Scope: North America
 Industry: Agriculture & Infrastructure Manufacturing · Scope: Worldwide
 
 - Partnered with IT and corporate accounting to analyze and solve complex financial system problems
+- Led IT/Finance strategic priorities set by the Finance Leadership Team, and clearly communicated roadblocks, deliverables, and risks
+- Collaborated with finance organization to define data structures, business rules, processes, and functions for their operations
+- Managed a team of Financial System Managers responsible for OneStream and ERPs
+- Designed/defined the accounting configuration of the ERPs and OneStream to meet corporate/managerial reporting requirements
+- Responsible for OneStream System Management and Administration
+- Provided technical expertise in data storage structures, data mining, and data cleansing for the development of a Global GL Infomart
+- Developed dashboards and advanced data models to illustrate the accounting system landscape for over 4B multiple ERP instances
+- Developed new integration solutions into QAD that harmonized and centralized the cash application accounting functions
+- Supported the global rollout of SAP Concur and its integration into QAD
+- Participated in key sprint planning, retrospectives, and other key ceremonies for global initiatives across technology platforms
 - Collaborated with IT to design integration solutions with IFS to ensure Mexico localization compliance
 
 ### Global Business Analyst & Business Process Owner – Finance at AsteelFlash
@@ -56,6 +71,13 @@ Industry: Agriculture & Infrastructure Manufacturing · Scope: Worldwide
 Department: IT/Finance · Industry: Electronics Manufacturing Services · Scope: Worldwide
 
 - Manage IT-Finance projects worldwide and report progress to executive management
+- Define system and business rules for the finance/accounting operations and reporting
+- Manage/define the finance and accounting reporting foundations and Chart of Accounts at the local and consolidated (HFM) level
+- Ensure coherence and harmonization with Hyperion Financial Management
+- Define Finance core model procedures and adaptations needed to meet local business requirements
+- Develop functional specifications for customization development
+- Coordinate internal/external development effort of approved customizations and ensure conformance to the specifications
+- Lead the global QAD ERP implementation related to finance
 - Define/Manage data control methodology and governance related to finance
 
 ### Senior Business Consultant at Wolters Kluwer
@@ -64,6 +86,9 @@ Department: IT/Finance · Industry: Electronics Manufacturing Services · Scope:
 Division: CCH Tagetik · Industry: Enterprise Performance Management Software · Scope: North America
 
 - Advised and assisted clients with the implementation of Tagetik CPM
+- Designed, developed, and configured Tagetik for Corporate Performance Management solutions
+- Assisted the implementation of contract management software for IFRS 16 compliance
+- Worked with the development team to implement new features, fix bugs and to identify general improvements
 - Supported the configuration, build, and setup of all features and functions to meet business/regulatory requirements
 
 ### Finance IT Business Consultant at QAD Inc.
@@ -72,6 +97,12 @@ Division: CCH Tagetik · Industry: Enterprise Performance Management Software ·
 Department: Professional Consulting Services · Industry: Enterprise Resource Planning Software · Scope: Worldwide
 
 - Facilitated the upgrade process from Mfg/Pro to QAD Enterprise Edition at client sites, domestically and internationally
+- Performed data migrations and system configurations based on industry standards and business requirements
+- Conducted and coordinated Conference Room Pilots to test and validate system configurations and data migrations
+- Analyzed, modeled, and developed functional specifications for customized solutions
+- Designed and deployed financial report models using QAD's finance report writer
+- Configured, tested, and implemented bank driver interfaces
+- Compiled functional and technical solution designs for custom ERP functionality
 - Trained users on advanced finance functionality in QAD
 
 ### Applications Consultant at Infor Global Solutions
@@ -80,6 +111,8 @@ Department: Professional Consulting Services · Industry: Enterprise Resource Pl
 Department: Professional Consulting Services · Industry: Enterprise Resource Planning Software · Scope: North America
 
 - Implementation lead for various SyteLine ERP projects (design solution, perform testing, conduct training, analyze business processes)
+- Conducted business process workshops to analyze current business requirements, constraints, and proposed industry best practice solutions
+- Implemented shop floor tracking software used for managing production orders and record payroll hours
 - Implemented document repository system integrated with SyteLine
 
 ### ERP/Baan Specialist at Navistar International
@@ -88,7 +121,9 @@ Department: Professional Consulting Services · Industry: Enterprise Resource Pl
 Department: Global Manufacturing Systems · Industry: Automotive Manufacturing · Scope: Worldwide
 
 - Led the finance implementation of Infor ERP LN for the SST Truck Modification Center
+- Designed, tested, and implemented all financial components and configurations of ERP LN
 - Designed and published standard reports out of OBIEE Dashboards to support the Truck Modification Center operations
+- Conducted conference room pilots to validate ERP configuration and processes
 - Developed Financial Reports using HFM Reporting Studio to support Truck Operations FP&A
 - Assisted in the transition to Hyperion Financial Management and PeopleSoft Corporate Financial System
 
@@ -128,6 +163,7 @@ Division: Parts Group · Industry: Automotive Parts Distribution · Scope: World
 - Analyzed, organized, and consolidated financial models and supplemental materials for the Parts Group 5-year Strategic Plan
 - Assisted with business development related projects and performed ad hoc financial modeling
 - Analyzed global subsidiaries and designed financial models for various economic scenarios and forecasts
+- Performed company & industry analyses for potential acquisitions
 - Researched and presented the competitive landscape of the automotive parts industry and pricing structures
 
 ## Education
