@@ -1,0 +1,41 @@
+name: cv-latex-preview
+
+# PR gate for the CV's artisanal LaTeX lane (cv/), ported from bamr87/cv's
+# latex-preview.yml: whenever the hand-tuned sources change, prove they still
+# compile and attach the rendered PDF to the run so reviewers can eyeball the
+# typography before merging.
+
+on:
+  pull_request:
+    paths:
+      - "cv/**.tex"
+      - "cv/resume.sty"
+      - "cv/*.jpg"
+      - "cv/*.JPG"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cv-latex-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compile cv/cv.tex
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: cv
+          root_file: cv.tex
+
+      - name: Upload PDF preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv-pdf-preview
+          path: cv/cv.pdf
+          retention-days: 14

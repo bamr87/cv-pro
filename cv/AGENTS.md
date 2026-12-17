@@ -23,7 +23,7 @@ npm test
 npm run lint
 # verify CV.md is in sync without writing:
 npm run check
-# artisanal PDF (optional locally; CI compiles it in publish/latex-preview):
+# artisanal PDF (optional locally; the root cv-publish and cv-latex-preview workflows compile it):
 latexmk -pdf cv.tex
 ```
 
@@ -39,13 +39,11 @@ latexmk -pdf cv.tex
 
 - Conventional Commits: `type(scope): description` (`feat`/`fix`/`docs`/`refactor`/`test`/`chore`/`ci`).
 - Default branch is `main` — branch from it and open a PR; never push to it directly.
-- README-First, README-Last: read the nearest `README.md` before changing a
-  directory, and update it after.
-- Don't suppress type errors (`as any`, `@ts-ignore`, `# type: ignore`) or
-  leave empty exception handlers.
+- README-First, README-Last: read the nearest `README.md` before changing a directory, and update it after.
+- Don't suppress type errors (`as any`, `@ts-ignore`, `# type: ignore`) or leave empty exception handlers.
 - Markdown prose is one paragraph per line (`markdown-oneline` gate; fix with `python3 tools/unwrap-prose.py --write`).
 - Dependencies follow the fleet's always-latest policy: `"*"` ranges, no lockfiles committed.
 
 ## Fleet context
 
-This directory is one half of [bamr87/cv-pro](../README.md), imported with its history from bamr87/cv; cv-pro is the repository the [bamr87/bamr87 dash](https://github.com/bamr87/bamr87) vendors as a submodule, so the root [AGENTS.md](../AGENTS.md) § Fleet context applies. The nested `.github/workflows/` here are kept as the reference for porting and do not run from cv-pro.
+This directory is one half of [bamr87/cv-pro](../README.md), imported with its history from bamr87/cv; cv-pro is the repository the [bamr87/bamr87 dash](https://github.com/bamr87/bamr87) vendors as a submodule, so the root [AGENTS.md](../AGENTS.md) § Fleet context applies. The CV machine's publish, LaTeX preview and snapshot release workflows run from the cv-pro root (`../.github/workflows/cv-*.yml`) against this directory; there is no nested `.github/workflows/` here.

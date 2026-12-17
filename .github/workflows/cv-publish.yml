@@ -1,0 +1,182 @@
+name: cv-publish
+
+# The CV machine's publishing loop, ported from bamr87/cv's publish.yml and
+# run against the cv/ half of this repository. On every change to the CV's
+# inputs (and on a weekly schedule as a safety net + freshness probe) it:
+#   1. regenerates every text surface from cv/data/cv.json (cv/builder/),
+#   2. recompiles the artisanal LaTeX lane (cv/cv.tex) to a fresh cv.pdf,
+#   3. deploys the whole bundle (cv/dist) to GitHub Pages.
+# The scheduled run additionally opens/refreshes a reminder issue when the CV
+# data hasn't been touched in STALE_DAYS — the "maintaining" half of the
+# machine. No job pushes commits (house rule: workflows never end in a bare
+# `git push` to a protected branch).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cv/data/**"
+      - "cv/builder/**"
+      - "cv/cv.tex"
+      - "cv/resume.sty"
+      - "cv/sections/**"
+      - "cv/Amr-Headshot_v3.jpg"
+      - "cv/package.json"
+      - "cv/tsconfig.json"
+      - ".github/workflows/cv-publish.yml"
+  # Schedule paused, as in the original (Actions waste reduction, Oct 14;
+  # bamr87/bamr87#268). To restore the weekly rebuild and the freshness probe,
+  # uncomment the schedule block below (workflow_dispatch still works).
+  # schedule:
+  #   - cron: "23 9 * * 1" # weekly routine rebuild (Mon 09:23 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cv-publish-pages
+  cancel-in-progress: false
+
+env:
+  STALE_DAYS: 120
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # configure-pages (with enablement) reads and creates the Pages site from
+    # this job, so it needs pages: write here — the workflow-level default of
+    # contents: read alone 403s with "Resource not accessible by integration".
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history so the site footer shows the data's real last-updated date
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ vars.NODE_VERSION || '20' }}
+
+      - name: Install
+        working-directory: cv
+        run: npm install
+
+      - name: Validate (data contract + CV.md sync)
+        working-directory: cv
+        run: npm test
+
+      - name: Compile artisanal LaTeX lane (cv.tex -> cv.pdf)
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: cv
+          root_file: cv.tex
+
+      - name: Generate publishing bundle
+        working-directory: cv
+        run: npm run build
+
+      # GITHUB_TOKEN can read but not CREATE the Pages site, so site creation
+      # is a one-time human act (Settings -> Pages -> Source: GitHub Actions,
+      # or `gh api -X POST repos/bamr87/cv-pro/pages -f build_type=workflow`).
+      # Until then this step fails; we degrade to a run artifact instead of a
+      # red run, and deploys switch on automatically once the site exists.
+      - name: Configure Pages
+        id: pages
+        continue-on-error: true
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: cv/dist
+
+      - name: Pages unavailable — ship the bundle as a run artifact
+        if: steps.pages.outcome != 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv-publish-bundle
+          path: cv/dist
+          retention-days: 30
+
+      - name: Pages unavailable — say so
+        if: steps.pages.outcome != 'success'
+        run: |
+          echo "::warning title=GitHub Pages not enabled::Configure Pages failed. GITHUB_TOKEN cannot create the Pages site. One-time fix: Settings -> Pages -> Source: GitHub Actions (or: gh api -X POST repos/${GITHUB_REPOSITORY} -f build_type=workflow on the /pages endpoint). Until then every publish ships the full bundle as this run's 'cv-publish-bundle' artifact, and snapshot releases (cv-release.yml) still work."
+
+    outputs:
+      pages_ready: ${{ steps.pages.outcome == 'success' }}
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages_ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  freshness:
+    # The maintaining loop: nag (via one idempotent issue) when the CV data has
+    # gone stale. Runs only on the weekly schedule.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Open a reminder issue if cv/data/cv.json is stale
+        run: |
+          last=$(git log -1 --format=%ct -- cv/data/cv.json)
+          if [ -z "$last" ]; then
+            echo "::warning::cv/data/cv.json has no history; skipping freshness check"
+            exit 0
+          fi
+          age_days=$(( ( $(date +%s) - last ) / 86400 ))
+          echo "cv/data/cv.json last changed ${age_days} day(s) ago (threshold: ${STALE_DAYS})"
+          if [ "$age_days" -le "$STALE_DAYS" ]; then
+            exit 0
+          fi
+          gh label create cv-freshness \
+            --description "CV data staleness reminders from the cv-publish workflow" \
+            --color D93F0B --force || true
+          open_issue=$(gh issue list --label cv-freshness --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open_issue" ]; then
+            gh issue comment "$open_issue" --body "Still stale: \`cv/data/cv.json\` last changed **${age_days} days ago**."
+          else
+            gh issue create \
+              --title "chore: CV data is ${age_days} days old — time for a refresh" \
+              --label cv-freshness \
+              --body "$(printf '%s\n' \
+                "The weekly publish run noticed \`cv/data/cv.json\` has not changed in **${age_days} days** (threshold: ${STALE_DAYS})." \
+                "" \
+                "Refresh loop:" \
+                "1. Update \`cv/data/cv.json\` (edit directly, or export it from CV Builder Pro in [\`app/\`](https://github.com/${GITHUB_REPOSITORY}/tree/main/app))." \
+                "2. Mirror any narrative changes into \`cv/sections/*.tex\` (the artisanal lane)." \
+                "3. \`cd cv && npm run build\`, commit \`CV.md\` with the data, and open a PR." \
+                "" \
+                "Closing this issue without a data change just snoozes it until the next weekly run past the threshold." \
+                "" \
+                "_Opened automatically by .github/workflows/cv-publish.yml._")"
+          fi
+        env:
+          GH_REPO: ${{ github.repository }}

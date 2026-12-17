@@ -8,7 +8,7 @@ Guidance for AI coding agents working in **app/**. The repository-wide rules are
 
 **CV Builder Pro** — a client-side React app for building CVs/resumes and exporting them to Markdown, ASCII, and LaTeX, with optional AI parsing of pasted text or PDFs. Scaffolded from the **GitHub Spark** template.
 
-This directory is one half of [bamr87/cv-pro](../README.md), imported with its history from bamr87/cv-builder-pro. Commit in cv-pro; the hub bumps its submodule pointer afterwards (root [AGENTS.md](../AGENTS.md) § Fleet context). The nested `.github/workflows/` here are kept as the reference for porting and do not run from cv-pro.
+This directory is one half of [bamr87/cv-pro](../README.md), imported with its history from bamr87/cv-builder-pro. Commit in cv-pro; the hub bumps its submodule pointer afterwards (root [AGENTS.md](../AGENTS.md) § Fleet context). CI for this half is the root `ci.yml` (`cv + app + contract` job); there is no nested `.github/workflows/` here.
 
 ## Commands
 
