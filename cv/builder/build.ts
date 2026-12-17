@@ -3,7 +3,7 @@
 //   npm run build          -> regenerate CV.md + everything under dist/
 //   npm run build:check    -> verify CV.md is in sync with data/cv.json (CI gate)
 //
-// Reads data/cv.json (the canonical CVData, shared with cv-builder-pro),
+// Reads data/cv.json (the canonical CVData, shared with the app in ../app/),
 // validates it, and emits every text surface. The PDF lane (cv.tex + LaTeX)
 // is compiled by CI, not here — see ../.github/workflows/cv-publish.yml at the cv-pro root.
 

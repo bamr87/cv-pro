@@ -1,5 +1,5 @@
 // Structural validator for data/cv.json against the CVData contract
-// (builder/types.ts, shared with bamr87/cv-builder-pro). Dependency-free by
+// (builder/types.ts, shared with the app in ../app/). Dependency-free by
 // design: errors fail the build, warnings are printed but tolerated.
 
 export interface ValidationResult {
