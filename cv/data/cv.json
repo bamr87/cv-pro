@@ -8,7 +8,7 @@
     "website": "https://bashconsultants.com",
     "linkedin": "https://linkedin.com/in/amrabdel",
     "github": "https://github.com/bamr87",
-    "summary": "Solutions architect at the intersection of IT and finance with 15+ years across ERP, EPM, and financial systems — implementing and integrating QAD, Infor, Oracle/Hyperion, OneStream, and Tagetik for manufacturers worldwide, and building fullstack web applications, BI/data platforms, and AI-assisted tooling as an independent consultant."
+    "summary": "Solutions architect at the intersection of IT and finance with 15+ years across ERP, EPM, and financial systems — implementing and integrating QAD, Infor, Oracle/Hyperion, OneStream, and Tagetik for manufacturers worldwide, and, as an independent consultant, building fullstack web applications, BI/data platforms, and AI agent platforms, including an open-source fleet of about forty repositories run from one control plane with Claude Code agents, MCP servers, and GitHub Actions."
   },
   "experience": [
     {
@@ -24,6 +24,8 @@
         "Fullstack development of custom web applications using Django, Ruby on Rails, and Angular",
         "Development of content management systems with AI integrations",
         "CI/CD pipeline design and implementation with automated testing",
+        "Built and operate an open-source fleet of about forty repositories from one control plane: Claude Code agents with spend caps, kill switches and evaluations, MCP servers, and fleet-wide GitHub Actions",
+        "Platform engineering with Docker Compose stacks, infrastructure as code (OpenTofu, Azure Bicep), and observability (OpenTelemetry, Prometheus, Grafana)",
         "Small business application development (inventory management systems)",
         "Design and develop cloud eCommerce software integrations",
         "Technology advisory of Cloud applications and data governance",
@@ -47,10 +49,15 @@
         "Collaborate with stakeholders to gather requirements and develop roadmaps for ERP solutions aligned with organizational goals",
         "Provide technical direction and architectural oversight for high-quality design and implementation of ERP modules and integrations",
         "Lead end-to-end design and configuration of ERP functionalities ensuring seamless integration with existing systems and third-party applications",
+        "Oversee data migration, system testing, and user acceptance processes to guarantee successful implementation and adoption",
         "Serve as subject matter expert for ERP best practices, emerging technologies, and industry trends",
+        "Mentor and guide cross-functional teams on ERP-related architectural principles and development standards",
         "Define, implement, and enforce ERP governance frameworks, policies, and procedures",
         "Ensure compliance with data privacy, security standards, and regulatory requirements",
-        "Communicate system changes and updates effectively to business and technical stakeholders"
+        "Communicate system changes and updates effectively to business and technical stakeholders",
+        "Provide ongoing support, training, and guidance for key users and leadership teams fostering continuous improvement",
+        "Design and develop enterprise integration solutions (APIs, middleware, ETL) and cloud-based architectures",
+        "Technical expertise in database technologies (SQL, NoSQL) and data warehousing concepts"
       ],
       "location": "Denver, CO"
     },
@@ -64,6 +71,16 @@
       "description": "Industry: Agriculture & Infrastructure Manufacturing · Scope: Worldwide",
       "achievements": [
         "Partnered with IT and corporate accounting to analyze and solve complex financial system problems",
+        "Led IT/Finance strategic priorities set by the Finance Leadership Team, and clearly communicated roadblocks, deliverables, and risks",
+        "Collaborated with finance organization to define data structures, business rules, processes, and functions for their operations",
+        "Managed a team of Financial System Managers responsible for OneStream and ERPs",
+        "Designed/defined the accounting configuration of the ERPs and OneStream to meet corporate/managerial reporting requirements",
+        "Responsible for OneStream System Management and Administration",
+        "Provided technical expertise in data storage structures, data mining, and data cleansing for the development of a Global GL Infomart",
+        "Developed dashboards and advanced data models to illustrate the accounting system landscape for over 4B multiple ERP instances",
+        "Developed new integration solutions into QAD that harmonized and centralized the cash application accounting functions",
+        "Supported the global rollout of SAP Concur and its integration into QAD",
+        "Participated in key sprint planning, retrospectives, and other key ceremonies for global initiatives across technology platforms",
         "Collaborated with IT to design integration solutions with IFS to ensure Mexico localization compliance"
       ],
       "location": "Denver, CO"
@@ -78,6 +95,13 @@
       "description": "Department: IT/Finance · Industry: Electronics Manufacturing Services · Scope: Worldwide",
       "achievements": [
         "Manage IT-Finance projects worldwide and report progress to executive management",
+        "Define system and business rules for the finance/accounting operations and reporting",
+        "Manage/define the finance and accounting reporting foundations and Chart of Accounts at the local and consolidated (HFM) level",
+        "Ensure coherence and harmonization with Hyperion Financial Management",
+        "Define Finance core model procedures and adaptations needed to meet local business requirements",
+        "Develop functional specifications for customization development",
+        "Coordinate internal/external development effort of approved customizations and ensure conformance to the specifications",
+        "Lead the global QAD ERP implementation related to finance",
         "Define/Manage data control methodology and governance related to finance"
       ],
       "location": "Denver, CO"
@@ -92,6 +116,9 @@
       "description": "Division: CCH Tagetik · Industry: Enterprise Performance Management Software · Scope: North America",
       "achievements": [
         "Advised and assisted clients with the implementation of Tagetik CPM",
+        "Designed, developed, and configured Tagetik for Corporate Performance Management solutions",
+        "Assisted the implementation of contract management software for IFRS 16 compliance",
+        "Worked with the development team to implement new features, fix bugs and to identify general improvements",
         "Supported the configuration, build, and setup of all features and functions to meet business/regulatory requirements"
       ],
       "location": "New York, NY"
@@ -106,6 +133,12 @@
       "description": "Department: Professional Consulting Services · Industry: Enterprise Resource Planning Software · Scope: Worldwide",
       "achievements": [
         "Facilitated the upgrade process from Mfg/Pro to QAD Enterprise Edition at client sites, domestically and internationally",
+        "Performed data migrations and system configurations based on industry standards and business requirements",
+        "Conducted and coordinated Conference Room Pilots to test and validate system configurations and data migrations",
+        "Analyzed, modeled, and developed functional specifications for customized solutions",
+        "Designed and deployed financial report models using QAD's finance report writer",
+        "Configured, tested, and implemented bank driver interfaces",
+        "Compiled functional and technical solution designs for custom ERP functionality",
         "Trained users on advanced finance functionality in QAD"
       ],
       "location": "Denver, CO"
@@ -120,6 +153,8 @@
       "description": "Department: Professional Consulting Services · Industry: Enterprise Resource Planning Software · Scope: North America",
       "achievements": [
         "Implementation lead for various SyteLine ERP projects (design solution, perform testing, conduct training, analyze business processes)",
+        "Conducted business process workshops to analyze current business requirements, constraints, and proposed industry best practice solutions",
+        "Implemented shop floor tracking software used for managing production orders and record payroll hours",
         "Implemented document repository system integrated with SyteLine"
       ],
       "location": "Denver, CO"
@@ -134,7 +169,9 @@
       "description": "Department: Global Manufacturing Systems · Industry: Automotive Manufacturing · Scope: Worldwide",
       "achievements": [
         "Led the finance implementation of Infor ERP LN for the SST Truck Modification Center",
+        "Designed, tested, and implemented all financial components and configurations of ERP LN",
         "Designed and published standard reports out of OBIEE Dashboards to support the Truck Modification Center operations",
+        "Conducted conference room pilots to validate ERP configuration and processes",
         "Developed Financial Reports using HFM Reporting Studio to support Truck Operations FP&A",
         "Assisted in the transition to Hyperion Financial Management and PeopleSoft Corporate Financial System"
       ],
@@ -198,6 +235,7 @@
         "Analyzed, organized, and consolidated financial models and supplemental materials for the Parts Group 5-year Strategic Plan",
         "Assisted with business development related projects and performed ad hoc financial modeling",
         "Analyzed global subsidiaries and designed financial models for various economic scenarios and forecasts",
+        "Performed company & industry analyses for potential acquisitions",
         "Researched and presented the competitive landscape of the automotive parts industry and pricing structures"
       ],
       "location": "Warrenville, IL"
@@ -356,6 +394,137 @@
       ],
       "startDate": "2012-01",
       "endDate": "2012-11"
+    },
+    {
+      "id": "fleet-bamr87",
+      "name": "Open Source — bamr87 Fleet Hub & Harness Console",
+      "description": "Control plane for a fleet of about forty repositories: scheduled GitHub Actions loops, Claude Code agents with spend caps, kill switches and evaluations, a fleet MCP server, and the Harness Console (FastAPI + React), rebuilt daily as the public site.",
+      "technologies": [
+        "Python",
+        "Bash",
+        "FastAPI",
+        "Django",
+        "React",
+        "TypeScript",
+        "GitHub Actions",
+        "Claude Code",
+        "MCP",
+        "Docker Compose",
+        "PostgreSQL",
+        "Redis",
+        "OpenTelemetry",
+        "OpenTofu"
+      ],
+      "url": "https://bamr87.github.io/bamr87",
+      "github": "https://github.com/bamr87/bamr87",
+      "startDate": "2021-03"
+    },
+    {
+      "id": "fleet-djangoerp",
+      "name": "Open Source — djangoerp",
+      "description": "Modular Django REST ERP: double-entry accounting, inventory, purchasing, sales, manufacturing and MRP planning.",
+      "technologies": [
+        "Django",
+        "Django REST Framework",
+        "Python"
+      ],
+      "github": "https://github.com/bamr87/djangoerp",
+      "startDate": "2025-03"
+    },
+    {
+      "id": "fleet-fredgar-ai",
+      "name": "Open Source — fredgar-ai",
+      "description": "Django + React app for exploring SEC EDGAR company data and FRED macroeconomic series, with AI-assisted summaries.",
+      "technologies": [
+        "Django",
+        "Python",
+        "React",
+        "TypeScript"
+      ],
+      "url": "https://bamr87.github.io/fredgar-ai/",
+      "github": "https://github.com/bamr87/fredgar-ai",
+      "startDate": "2024-04"
+    },
+    {
+      "id": "fleet-zer0-cms",
+      "name": "Open Source — zer0-CMS",
+      "description": "Agent-native headless CMS: a Django/Wagtail content plane, a Rails experience plane and a VS Code extension, with the zer0 sites, image generator and books app in one repository.",
+      "technologies": [
+        "Django",
+        "Wagtail",
+        "Ruby on Rails",
+        "TypeScript",
+        "VS Code Extension API",
+        "Jekyll"
+      ],
+      "github": "https://github.com/bamr87/zer0-CMS",
+      "startDate": "2025-08"
+    },
+    {
+      "id": "fleet-zer0-mistakes",
+      "name": "Open Source — zer0-mistakes",
+      "description": "AI-native, Docker-first Jekyll theme for GitHub Pages sites, built on Bootstrap 5 and published as a Ruby gem, with a Rails workbench that designs and updates it.",
+      "technologies": [
+        "Jekyll",
+        "Ruby",
+        "Bootstrap 5",
+        "Ruby on Rails",
+        "Docker"
+      ],
+      "url": "https://zer0-mistakes.com",
+      "github": "https://github.com/bamr87/zer0-mistakes",
+      "startDate": "2024-06"
+    },
+    {
+      "id": "fleet-it-journey",
+      "name": "Open Source — IT-Journey",
+      "description": "Gamified, open-source platform for learning IT and software development through hands-on quests.",
+      "technologies": [
+        "Jekyll",
+        "Ruby",
+        "Markdown"
+      ],
+      "url": "https://it-journey.dev",
+      "github": "https://github.com/bamr87/it-journey",
+      "startDate": "2020-07"
+    },
+    {
+      "id": "fleet-githubai",
+      "name": "Open Source — githubai",
+      "description": "Claude Code SDLC framework: reusable GitHub Actions that triage issues, implement work, review pull requests and cut releases.",
+      "technologies": [
+        "GitHub Actions",
+        "Claude Code"
+      ],
+      "github": "https://github.com/bamr87/githubai",
+      "startDate": "2025-03"
+    },
+    {
+      "id": "fleet-ragio-ai",
+      "name": "Open Source — ragio-ai",
+      "description": "Fully local retrieval-augmented generation over Radiolab episodes: Whisper transcription, Qdrant hybrid retrieval, LlamaIndex, and Ollama answers with timestamped citations.",
+      "technologies": [
+        "Python",
+        "Whisper",
+        "Qdrant",
+        "LlamaIndex",
+        "Ollama",
+        "FastAPI"
+      ],
+      "github": "https://github.com/bamr87/ragio-ai",
+      "startDate": "2026-10"
+    },
+    {
+      "id": "fleet-csv-vscoode",
+      "name": "Open Source — CSV Grid Editor (BASH Consulting)",
+      "description": "VS Code extension that edits CSV and TSV files in a spreadsheet grid, with Excel-style filters, SQL queries and re-runnable pipelines.",
+      "technologies": [
+        "TypeScript",
+        "VS Code Extension API"
+      ],
+      "url": "https://apps.bash-365.com/csv-vscode/",
+      "github": "https://github.com/bash-365/csv-vscoode",
+      "startDate": "2026-04"
     }
   ],
   "skills": [
@@ -385,6 +554,7 @@
         "HTML",
         "CSS",
         "JavaScript",
+        "TypeScript",
         "SQL",
         "MDX",
         "DAX",
@@ -405,7 +575,11 @@
         "AWS DynamoDB",
         "Progress DB",
         "Oracle SQL",
-        "Teradata"
+        "Teradata",
+        "SQLite",
+        "Redis",
+        "Neo4j",
+        "Qdrant"
       ]
     },
     {
@@ -426,7 +600,12 @@
         "UML Notation",
         "Continuous Integration Pipelines",
         "Automated Testing",
-        "Server Orchestration"
+        "Server Orchestration",
+        "GitHub Actions",
+        "Docker & Docker Compose",
+        "Infrastructure as Code (OpenTofu, Azure Bicep)",
+        "Observability (OpenTelemetry, Prometheus, Grafana)",
+        "Release Automation (release-please)"
       ]
     },
     {
@@ -452,10 +631,33 @@
       ]
     },
     {
+      "category": "Frameworks",
+      "skills": [
+        "Django",
+        "Wagtail",
+        "FastAPI",
+        "React",
+        "Vite",
+        "Angular",
+        "Ruby on Rails",
+        "Jekyll",
+        "Bootstrap",
+        "Node.js",
+        "VS Code Extension API"
+      ]
+    },
+    {
       "category": "AI Engineering",
       "skills": [
         "AI Agent Platform Development",
-        "Prompt Engineering"
+        "Prompt Engineering",
+        "Claude Code (agents, skills, hooks)",
+        "Model Context Protocol (MCP) Servers",
+        "Multi-Agent Orchestration (LangGraph, CrewAI)",
+        "Retrieval-Augmented Generation (LlamaIndex, Qdrant)",
+        "Local LLMs (Ollama)",
+        "Speech-to-Text (Whisper)",
+        "LLM Evaluation & Cost Guardrails"
       ]
     },
     {
@@ -472,7 +674,11 @@
         "Financial System Design",
         "ERP System Design",
         "ERP Implementations",
-        "IT Cloud Architecture"
+        "IT Cloud Architecture",
+        "Platform Engineering",
+        "AI Agent Orchestration",
+        "Infrastructure as Code",
+        "Developer Tooling"
       ]
     }
   ],
