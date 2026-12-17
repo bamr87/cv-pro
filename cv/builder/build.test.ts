@@ -131,8 +131,8 @@ test('html export is a complete page with contact links', () => {
     updated: '2026-08-19',
     hasPhoto: false,
     hasPdf: true,
-    editUrl: 'https://github.com/bamr87/cv-builder-pro',
-    sourceUrl: 'https://github.com/bamr87/cv'
+    editUrl: 'https://github.com/bamr87/cv-pro/tree/main/app',
+    sourceUrl: 'https://github.com/bamr87/cv-pro'
   });
   assert.ok(html.startsWith('<!doctype html>'));
   assert.ok(html.includes('</html>'));
