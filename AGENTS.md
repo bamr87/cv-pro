@@ -45,8 +45,9 @@ python3 tools/docs_index.py --check     # rebuild with --write
 | `tools/` | `docs_index.py`, vendored from the hub |
 | `features/`, `verify/`, `public/` | Feature index, verification scenarios, the fleet page-feedback widget (hub kits) |
 | `.github/workflows/ci.yml` | The fleet's shared standard gate, plus this repo's `cv + app + contract` job |
+| `.github/workflows/cv-publish.yml`, `cv-latex-preview.yml`, `cv-release.yml` | The CV machine's loops, run against `cv/`: Pages publish + freshness reminder, PDF preview on LaTeX changes, snapshot releases on `cv-v*` tags |
 
-Each half keeps its own `README.md`, `CHANGELOG.md`, `AGENTS.md` (with a `CLAUDE.md` pointer) and `LICENSE`; read the one for the half you are changing. The nested `.github/workflows/` under each half are kept as reference and do not run from here.
+Each half keeps its own `README.md`, `CHANGELOG.md`, `AGENTS.md` (with a `CLAUDE.md` pointer) and `LICENSE`; read the one for the half you are changing. Workflows live only at the root: a change to how the CV is built or published goes in `.github/workflows/cv-*.yml`, never in a nested `.github/` under a half, which GitHub never runs.
 
 ## Conventions
 

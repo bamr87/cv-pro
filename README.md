@@ -49,12 +49,9 @@ python3 tools/docs_index.py --check     # rebuild with --write
 
 ## Status
 
-This repository is the consolidation of the two originals. Their histories were rewritten with `git filter-repo --to-subdirectory-filter` and merged, so `git log` and `git blame` under `cv/` and `app/` work as they did before; commit hashes changed, bare issue references were qualified (`bamr87/cv#N`, `bamr87/cv-builder-pro#N`) and tags were not imported. The nested `.github/workflows/` under each half do not run from here and are kept as the reference for porting:
+This repository is the consolidation of the two originals. Their histories were rewritten with `git filter-repo --to-subdirectory-filter` and merged, so `git log` and `git blame` under `cv/` and `app/` work as they did before; commit hashes changed, bare issue references were qualified (`bamr87/cv#N`, `bamr87/cv-builder-pro#N`) and tags were not imported. The CV machine's loops have been ported from bamr87/cv and run from the root against `cv/`: `cv-publish.yml` (rebuild, recompile `cv.pdf`, deploy `cv/dist` to GitHub Pages, plus the weekly freshness reminder), `cv-latex-preview.yml` (a compiled PDF on any pull request touching the LaTeX lane) and `cv-release.yml` (a snapshot release with recruiter-named assets on a `cv-v*` tag or a manual run; the prefix keeps it apart from this repository's own release-please tags). The nested `.github/workflows/` under each half were removed once ported: their CI, `@claude` and prose-gate callers are the root's `ci.yml` and `claude.yml`.
 
-- `cv/`: the CI, LaTeX preview, publish (GitHub Pages) and release-please workflows.
-- `app/`: CI and the contract gate.
-
-The root `ci.yml` is the fleet's shared standard gate, plus this repo's `cv + app + contract` job. Until the publish and release workflows are ported, the originals remain where the live site and releases come from.
+The root `ci.yml` is the fleet's shared standard gate, plus this repo's `cv + app + contract` job. The live CV publishes to <https://bamr87.github.io/cv-pro/> once GitHub Pages is enabled for this repository with GitHub Actions as the source, a one-time owner step; until then every publish run ships the bundle as its `cv-publish-bundle` artifact.
 
 ## Documentation
 

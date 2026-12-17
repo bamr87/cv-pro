@@ -1,0 +1,88 @@
+name: cv-release
+
+# Snapshot the CV as a GitHub release with every artifact attached — the
+# "publishing" record of exactly what was sent out. Ported from bamr87/cv's
+# release.yml and run against cv/. Two ways in:
+#   - push a tag like cv-v2026.08.19 (cut one whenever the CV goes out the door)
+#   - run the workflow manually: it tags today's date for you
+# The `cv-v` prefix keeps these snapshots apart from this repository's own
+# release-please releases (release.yml, tags `vX.Y.Z`). Assets are named after
+# the CV owner (recruiter-friendly), sourced from the same build the Pages site
+# gets.
+
+on:
+  push:
+    tags: ["cv-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ vars.NODE_VERSION || '20' }}
+
+      - name: Install
+        working-directory: cv
+        run: npm install
+
+      - name: Validate (data contract + CV.md sync)
+        working-directory: cv
+        run: npm test
+
+      - name: Compile artisanal LaTeX lane (cv.tex -> cv.pdf)
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: cv
+          root_file: cv.tex
+
+      - name: Generate publishing bundle
+        working-directory: cv
+        run: npm run build
+
+      - name: Assemble release assets
+        id: assets
+        working-directory: cv
+        run: |
+          name=$(node -p "require('./data/cv.json').personalInfo.fullName.replace(/\s+/g, '-')")
+          mkdir -p release-assets
+          cp dist/cv.pdf          "release-assets/${name}-CV.pdf"
+          cp dist/cv.md           "release-assets/${name}-CV.md"
+          cp dist/cv.txt          "release-assets/${name}-CV.txt"
+          cp dist/cv-minimal.tex  "release-assets/${name}-CV-minimal.tex"
+          cp dist/cv-academic.tex "release-assets/${name}-CV-academic.tex"
+          cp dist/cv.json         "release-assets/cv.json"
+          echo "name=${name}" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            tag="${GITHUB_REF_NAME}"
+          else
+            tag="cv-v$(date -u +%Y.%m.%d)"
+          fi
+          gh release create "$tag" \
+            --target "$GITHUB_SHA" \
+            --title "CV snapshot ${tag#cv-v}" \
+            --notes "$(printf '%s\n' \
+              "Frozen render of the CV as of ${tag#cv-v}." \
+              "" \
+              "- Live version: https://bamr87.github.io/cv-pro/" \
+              "- Source data: [cv/data/cv.json](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/cv/data/cv.json)" \
+              "- Edit with: CV Builder Pro, [app/](https://github.com/${GITHUB_REPOSITORY}/tree/${GITHUB_SHA}/app) in this repository")" \
+            cv/release-assets/*

@@ -144,7 +144,7 @@ export function exportToHTML(data: CVData, opts: HtmlOptions): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.fullName)} — CV</title>
-<meta name="description" content="CV of ${esc(p.fullName)}. Generated from structured data by the bamr87/cv machine.">
+<meta name="description" content="CV of ${esc(p.fullName)}. Generated from structured data by the bamr87/cv-pro machine.">
 <style>
   :root {
     --bg: #ffffff;
@@ -232,7 +232,7 @@ export function exportToHTML(data: CVData, opts: HtmlOptions): string {
 
   <footer>
     <p class="downloads"><strong>Download:</strong> ${downloads.join(' ')}</p>
-    <p>Generated from <a href="${esc(opts.sourceUrl)}/blob/main/data/cv.json">data/cv.json</a> by the <a href="${esc(opts.sourceUrl)}">bamr87/cv</a> build machine · Updated ${esc(opts.updated)} · <a href="${esc(opts.editUrl)}">Edit with CV Builder Pro</a></p>
+    <p>Generated from <a href="${esc(opts.sourceUrl)}/blob/main/cv/data/cv.json">cv/data/cv.json</a> by the <a href="${esc(opts.sourceUrl)}">bamr87/cv-pro</a> build machine · Updated ${esc(opts.updated)} · <a href="${esc(opts.editUrl)}">Edit with CV Builder Pro</a></p>
   </footer>
 </main>
 </body>

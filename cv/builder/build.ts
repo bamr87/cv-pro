@@ -5,7 +5,7 @@
 //
 // Reads data/cv.json (the canonical CVData, shared with cv-builder-pro),
 // validates it, and emits every text surface. The PDF lane (cv.tex + LaTeX)
-// is compiled by CI, not here — see .github/workflows/publish.yml.
+// is compiled by CI, not here — see ../.github/workflows/cv-publish.yml at the cv-pro root.
 
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -27,8 +27,8 @@ export const SECTIONS_DIR = join(ROOT, 'sections');
 export const HEADSHOT_NAME = 'Amr-Headshot_v3.jpg';
 export const HEADSHOT = join(ROOT, HEADSHOT_NAME);
 
-export const SOURCE_URL = 'https://github.com/bamr87/cv';
-export const EDIT_URL = 'https://github.com/bamr87/cv-builder-pro';
+export const SOURCE_URL = 'https://github.com/bamr87/cv-pro';
+export const EDIT_URL = 'https://github.com/bamr87/cv-pro/tree/main/app';
 
 const GENERATED_BANNER = `<!-- GENERATED FILE — do not edit by hand.
      Source of truth: data/cv.json. Regenerate with: npm run build -->

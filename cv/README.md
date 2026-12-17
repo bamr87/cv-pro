@@ -2,13 +2,13 @@
 
 > Amr's CV as code: one cv.json rendered to Markdown, LaTeX, HTML and PDF, with automated publishing and releases.
 
-[![CI](https://github.com/bamr87/cv/actions/workflows/ci.yml/badge.svg)](https://github.com/bamr87/cv/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/bamr87/cv)](LICENSE)
+[![CI](https://github.com/bamr87/cv-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/bamr87/cv-pro/actions/workflows/ci.yml) [![cv-publish](https://github.com/bamr87/cv-pro/actions/workflows/cv-publish.yml/badge.svg)](https://github.com/bamr87/cv-pro/actions/workflows/cv-publish.yml) [![License](https://img.shields.io/github/license/bamr87/cv-pro)](LICENSE)
 
 ## Overview
 
-The CV of **Amr Abdel-Motaleb**, run like software: one canonical data file edited in **VS Code**, generated renders in every format, automated publishing, and scheduled freshness checks. The generation engine is ported from (and round-trips with) [**CV Builder Pro**](https://github.com/bamr87/cv-builder-pro), this repo's companion app.
+The CV of **Amr Abdel-Motaleb**, run like software: one canonical data file edited in **VS Code**, generated renders in every format, automated publishing, and scheduled freshness checks. The generation engine is ported from (and round-trips with) [**CV Builder Pro**](../app/), the companion app in this repository's `app/`.
 
-**Read the CV**: [live site](https://bamr87.github.io/cv/) · [PDF](cv.pdf) · [Markdown](CV.md) · [releases](https://github.com/bamr87/cv/releases) (frozen snapshots).
+**Read the CV**: [live site](https://bamr87.github.io/cv-pro/) · [PDF](cv.pdf) · [Markdown](CV.md) · [releases](https://github.com/bamr87/cv-pro/releases) (frozen snapshots, tagged `cv-v*`).
 
 ## How the machine works
 
@@ -41,11 +41,11 @@ The CV of **Amr Abdel-Motaleb**, run like software: one canonical data file edit
 
 | Loop | Trigger | What happens |
 | --- | --- | --- |
-| **Build gate** | every PR / push (CI) | `standard-ci` runs `lint` (typecheck), `test` (data validation + `CV.md` sync), `build` |
-| **Publish** | push to `main` touching CV inputs, weekly cron, manual | rebuild everything, recompile `cv.pdf`, deploy to [Pages](https://bamr87.github.io/cv/) |
+| **Build gate** | every PR / push (root `ci.yml`, `cv + app + contract` job) | `lint` (typecheck) and `test` (data validation + `CV.md` sync) in this directory, and the contract `cmp` against `app/` |
+| **Publish** | push to `main` touching CV inputs, manual (weekly cron paused) | `cv-publish`: rebuild everything, recompile `cv.pdf`, deploy `dist/` to [Pages](https://bamr87.github.io/cv-pro/) |
 | **Freshness** | weekly cron | if `data/cv.json` is >120 days old, an issue nags for a refresh |
-| **Snapshot** | tag `vYYYY.MM.DD` or manual dispatch | GitHub release with recruiter-named PDF/MD/TXT/TeX/JSON assets — cut one every time the CV goes out the door |
-| **LaTeX preview** | PR touching `*.tex`/`*.sty`/images | compiles the artisanal lane, uploads the PDF as a run artifact |
+| **Snapshot** | tag `cv-vYYYY.MM.DD` or manual dispatch | `cv-release`: GitHub release with recruiter-named PDF/MD/TXT/TeX/JSON assets — cut one every time the CV goes out the door |
+| **LaTeX preview** | PR touching `*.tex`/`*.sty`/images | `cv-latex-preview`: compiles the artisanal lane, uploads the PDF as a run artifact |
 | **Tailoring** | [issue template](.github/ISSUE_TEMPLATE/tailor-cv.md) | paste a JD, `@claude` drafts a tailored variant into `jd/` as a PR |
 | **Fleet sync** | hub-driven (`dash-gen cv` + `sync-cv` skill) | the [bamr87 hub](https://github.com/bamr87/bamr87) projects its project registry into `_data/cv_portfolio.json` (this repo's CVData shapes) and proposes curated merges into `data/cv.json` — projects/skills flow in from the fleet, never as an automatic overwrite |
 
@@ -58,9 +58,9 @@ Open this repo in VS Code (or a Codespace — `.devcontainer/` sets up Node and 
 3. Preview as you type: open `dist/index.html` with **Live Preview** for the rendered CV, or `CV.md` with the built-in Markdown preview. For the PDF, run the **CV: PDF** task or open `cv.tex` with **LaTeX Workshop** (needs local TeX Live; CI compiles it for you otherwise).
 4. Commit the data change **together with the regenerated `CV.md` + `sections/*.tex`** (the watch/build task already wrote them) and open a PR — `npm test` in CI fails on any drift.
 
-Typography is a separate concern: edit `resume.sty` / `cv.tex` for looks (the **latex-preview** workflow attaches a compiled PDF to any PR touching them).
+Typography is a separate concern: edit `resume.sty` / `cv.tex` for looks (the **cv-latex-preview** workflow attaches a compiled PDF to any PR touching them).
 
-Other ways in, both landing on the same data file: **[CV Builder Pro](https://github.com/bamr87/cv-builder-pro)** (browser forms + AI parsing of an existing resume/PDF; use *Import cv.json* / *Export cv.json* to round-trip) and **fleet sync** (the hub proposes portfolio/skills updates — see below).
+Other ways in, both landing on the same data file: **[CV Builder Pro](../app/)** (browser forms + AI parsing of an existing resume/PDF; use *Import cv.json* / *Export cv.json* to round-trip) and **fleet sync** (the hub proposes portfolio/skills updates — see below).
 
 ## Project structure
 | Path | What it is |
@@ -75,7 +75,7 @@ Other ways in, both landing on the same data file: **[CV Builder Pro](https://gi
 | `jd/` | Job descriptions + tailored CV variants |
 | `dist/` | Build output (gitignored; published to Pages) |
 | `.vscode/`, `.devcontainer/` | The editor kit: tasks, watch loop, snippets, schema wiring, extensions, Codespace image |
-| `.github/workflows/` | The loops: `ci`, `publish`, `release`, `latex-preview`, `markdown-oneline`, `claude` |
+| `../.github/workflows/cv-*.yml` | The loops, at the cv-pro root: `cv-publish`, `cv-release`, `cv-latex-preview` (CI and `@claude` are the root's `ci.yml` and `claude.yml`) |
 
 ## Commands
 
@@ -91,7 +91,7 @@ latexmk -pdf cv.tex  # PDF locally (or let CI / LaTeX Workshop do it)
 
 ## Fleet context
 
-This repo is one of ~40 managed by the [bamr87/bamr87 dash](https://github.com/bamr87/bamr87) (registry: `_data/projects.yml`) and is vendored there as a git submodule — commit and push here first; the hub bumps its pointer afterwards. Its sibling [cv-builder-pro](https://github.com/bamr87/cv-builder-pro) provides the editing UI and AI parsing (paste a resume or PDF, get CVData back); this repo provides the data of record, the render pipeline, and the publishing automation.
+This repo is one of ~40 managed by the [bamr87/bamr87 dash](https://github.com/bamr87/bamr87) (registry: `_data/projects.yml`) and is vendored there as a git submodule — commit and push here first; the hub bumps its pointer afterwards. Its sibling [`app/`](../app/) (CV Builder Pro) provides the editing UI and AI parsing (paste a resume or PDF, get CVData back); this repo provides the data of record, the render pipeline, and the publishing automation.
 
 ## Development
 
@@ -109,7 +109,7 @@ Contributions are welcome via pull request. Use [Conventional Commits](https://w
 
 ## Changelog
 
-Notable changes are recorded in [CHANGELOG.md](CHANGELOG.md); the full record is in the [commit history](https://github.com/bamr87/cv/commits/main).
+Notable changes are recorded in [CHANGELOG.md](CHANGELOG.md); the full record is in the [commit history](https://github.com/bamr87/cv-pro/commits/main/cv).
 
 ## License
 
