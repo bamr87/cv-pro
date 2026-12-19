@@ -43,10 +43,10 @@ The CV of **Amr Abdel-Motaleb**, run like software: one canonical data file edit
 | --- | --- | --- |
 | **Build gate** | every PR / push (root `ci.yml`, `cv + app + contract` job) | `lint` (typecheck) and `test` (data validation + `CV.md` sync) in this directory, and the contract `cmp` against `app/` |
 | **Publish** | push to `main` touching CV inputs, manual (weekly cron paused) | `cv-publish`: rebuild everything, recompile `cv.pdf`, deploy `dist/` to [Pages](https://bamr87.github.io/cv-pro/) |
-| **Freshness** | weekly cron | if `data/cv.json` is >120 days old, an issue nags for a refresh |
+| **Freshness** | the weekly cron in `cv-publish` (paused: dormant until the `schedule:` block in `../.github/workflows/cv-publish.yml` is uncommented) | if `data/cv.json` is >120 days old, an issue nags for a refresh |
 | **Snapshot** | tag `cv-vYYYY.MM.DD` or manual dispatch | `cv-release`: GitHub release with recruiter-named PDF/MD/TXT/TeX/JSON assets — cut one every time the CV goes out the door |
 | **LaTeX preview** | PR touching `*.tex`/`*.sty`/images | `cv-latex-preview`: compiles the artisanal lane, uploads the PDF as a run artifact |
-| **Tailoring** | [issue template](.github/ISSUE_TEMPLATE/tailor-cv.md) | paste a JD, `@claude` drafts a tailored variant into `jd/` as a PR |
+| **Tailoring** | [issue template file](.github/ISSUE_TEMPLATE/tailor-cv.md) (GitHub does not offer templates from a subdirectory, so copy its body into a new issue) | paste a JD, `@claude` drafts a tailored variant into `jd/` as a PR |
 | **Fleet sync** | hub-driven (`dash-gen cv` + `sync-cv` skill) | the [bamr87 hub](https://github.com/bamr87/bamr87) projects its project registry into `_data/cv_portfolio.json` (this repo's CVData shapes) and proposes curated merges into `data/cv.json` — projects/skills flow in from the fleet, never as an automatic overwrite |
 
 ## Editing the CV — VS Code is the main editor

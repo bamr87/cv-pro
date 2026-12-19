@@ -2,7 +2,7 @@
 
 > React web app for building CVs and résumés with LaTeX templates, Markdown/PDF export and optional AI parsing.
 
-[![CI](https://github.com/bamr87/cv-builder-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/bamr87/cv-builder-pro/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/bamr87/cv-builder-pro)](LICENSE)
+[![CI](https://github.com/bamr87/cv-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/bamr87/cv-pro/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/bamr87/cv-pro)](LICENSE)
 
 ## Overview
 
@@ -12,7 +12,7 @@ AI-powered CV/Resume builder with LaTeX templates, multiple export formats, and 
 - Personal, Experience, Education, Skills, Projects sections with validation
 - Persistent local storage for CV data (no account required)
 - Exports: Markdown (.md) and ASCII Text (.txt) rendered by the CV machine's own exporters (`cv/builder`), LaTeX source (.tex) with selectable templates, and canonical CV data (cv.json). No in-app PDF yet: compile the .tex, or use the machine's `cv/cv.pdf` (in-app print/PDF is #35)
-- Imports: cv.json (round-trips with the [bamr87/cv](https://github.com/bamr87/cv) build machine)
+- Imports: cv.json (round-trips with the [CV machine in `cv/`](../cv/))
 - Optional AI CV parsing from pasted text or PDF (requires sign-in + API key)
 - Minimal auth layer using Firebase (email/password) to store AI settings
 
@@ -57,9 +57,9 @@ Open `http://localhost:5000` (the Spark Vite plugin pins the dev server to port 
 - For LaTeX, pick a template (Minimal Professional or Academic Scholar)
 - Use Quick actions for one-click common exports
 
-### Round-trip with bamr87/cv (the build machine)
-[bamr87/cv](https://github.com/bamr87/cv) keeps the CV of record as `data/cv.json` — the exact shape this app edits — and runs the automation this app doesn't: CI-validated builds to Markdown/ASCII/LaTeX/HTML, a compiled PDF, GitHub Pages publishing, snapshot releases, and freshness reminders. **VS Code is the primary editor over there** (schema-backed completion, entry snippets, a rebuild-on-save watch task); this app is the visual/AI companion for two jobs it does better than a text editor:
-1. **AI intake** — parse an existing resume or PDF into structured CVData, then **Export cv.json** and commit it as that repo's `data/cv.json`
+### Round-trip with `cv/` (the build machine)
+[`cv/`](../cv/) keeps the CV of record as `cv/data/cv.json` — the exact shape this app edits — and runs the automation this app doesn't: CI-validated builds to Markdown/ASCII/LaTeX/HTML, a compiled PDF, GitHub Pages publishing, snapshot releases, and freshness reminders. **VS Code is the primary editor over there** (schema-backed completion, entry snippets, a rebuild-on-save watch task); this app is the visual/AI companion for two jobs it does better than a text editor:
+1. **AI intake** — parse an existing resume or PDF into structured CVData, then **Export cv.json** and commit it as `cv/data/cv.json`
 2. **Form-based editing on the go** — **Import cv.json** (Export tab → Data File), edit in the forms, export back
 
 The `CVData` shape is a **two-repo contract**: `contract/cv.schema.json` is a byte-identical vendored copy of that repo's schema, and `npm test` (`scripts/contract-check.mjs`) fails CI if the Cypress fixture stops validating against it or `src/types/cv.ts` is missing any contract property. Change the contract only backward-compatibly, upstream-first — see [contract/README.md](contract/README.md). The app's Markdown and ASCII exports import that engine's `cv/builder/markdown.ts` and `ascii.ts` directly (`src/lib/cv-exporters.ts`), so the two cannot drift.
@@ -192,7 +192,7 @@ Contributions are welcome via pull request. Use [Conventional Commits](https://w
 
 ## Changelog
 
-Notable changes are recorded in [CHANGELOG.md](CHANGELOG.md); the full record is in the [commit history](https://github.com/bamr87/cv-builder-pro/commits/main).
+Notable changes are recorded in [CHANGELOG.md](CHANGELOG.md); the full record is in the [commit history](https://github.com/bamr87/cv-pro/commits/main/app).
 
 ## License
 MIT — see `LICENSE`.

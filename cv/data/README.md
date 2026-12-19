@@ -1,6 +1,6 @@
 # data/ — the canonical CV
 
-`cv.json` is the **single source of truth** for CV content, in the `CVData` shape defined by [cv-builder-pro's `src/types/cv.ts`](https://github.com/bamr87/cv-builder-pro/blob/main/src/types/cv.ts) and mirrored here in `builder/types.ts` + `cv.schema.json` (draft-07 JSON Schema, referenced via the file's `$schema` key so editors validate/complete as you type).
+`cv.json` is the **single source of truth** for CV content, in the `CVData` shape defined by [the app's `src/types/cv.ts`](../../app/src/types/cv.ts) and mirrored here in `builder/types.ts` + `cv.schema.json` (draft-07 JSON Schema, referenced via the file's `$schema` key so editors validate/complete as you type).
 
 Every render — `CV.md`, the LaTeX content sections (`sections/*.tex`), the ASCII/LaTeX exports, the Pages site — is generated from this file by `npm run build` (or continuously by `npm run watch`). CI fails if any committed render drifts from it. The intended editor is **VS Code**: the `$schema` reference gives completion and validation, `.vscode/cv.code-snippets` scaffolds new entries (`cv-experience`, `cv-education`, `cv-project`, `cv-skill`), and the *CV: watch* task keeps every surface current as you type.
 

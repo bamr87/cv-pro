@@ -241,18 +241,18 @@ export function ExportSection({ data, onImport }: ExportSectionProps) {
 
         {onImport && (
           <div className="border-t pt-4">
-            <h4 className="font-medium mb-2">Data File (bamr87/cv)</h4>
+            <h4 className="font-medium mb-2">Data File (cv/)</h4>
             <p className="text-xs text-muted-foreground mb-2">
               cv.json is the canonical data format shared with the{' '}
               <a
-                href="https://github.com/bamr87/cv"
+                href="https://github.com/bamr87/cv-pro/tree/main/cv"
                 target="_blank"
                 rel="noreferrer"
                 className="underline"
               >
-                bamr87/cv build machine
+                cv-pro build machine (cv/)
               </a>
-              : import its data/cv.json to edit here, export it back to publish.
+              : import its cv/data/cv.json to edit here, export it back to publish.
             </p>
             <input
               ref={importInputRef}
