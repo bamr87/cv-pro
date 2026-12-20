@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/bamr87/cv-pro/compare/v0.3.3...v0.4.0) (2026-12-19)
+
+
+### Added
+
+* **cv:** restore the dropped experience and present the open-source fleet and current skills ([911cdd0](https://github.com/bamr87/cv-pro/commit/911cdd09e7ae91a206ae8cffb2be227db07e67e7))
+
+
+### Documentation
+
+* retire the cv-builder-pro and bamr87/cv links, state the Pages and prose-gate facts ([e858c2a](https://github.com/bamr87/cv-pro/commit/e858c2aeb128073b6a4118d626f94a75f0df2aa3))
+
 ## [0.3.3](https://github.com/bamr87/cv-pro/compare/v0.3.2...v0.3.3) (2026-12-17)
 
 
